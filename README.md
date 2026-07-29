@@ -1,8 +1,9 @@
-# DoIT Software Solutions — Website
+# Duonex Software Solutions — Website
 
-Marketing and portfolio site for **DoIT**, a 4-person software studio specialising in ML engineering, full-stack development, UI/UX design, FYP guidance, and tech teaching.
+Marketing and portfolio website for **Duonex**, a 2-person software studio specialising in ML engineering, full-stack development, UI/UX design, FYP guidance, and tech consultation.
 
-**Live stack:** Next.js 16 (App Router) · Tailwind CSS v4 · Framer Motion · Vercel
+**Live Website:** [http://dounex.site.je/](http://dounex.site.je/)  
+**Tech Stack:** Next.js 16 (App Router) · Tailwind CSS v4 · Framer Motion · UI UX Pro Max Design Tokens
 
 ---
 
@@ -13,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) to view the development site.
 
 ---
 
@@ -22,22 +23,25 @@ Open [http://localhost:3000](http://localhost:3000).
 ```
 app/
   components/
-    TabNav.tsx      # Sticky glassmorphism navbar with scroll-aware active state
-    Hero.tsx        # Full-bleed cinematic hero with stats bar
-    Services.tsx    # 6-card glass service grid
-    Projects.tsx    # 4-project showcase grid with live/GitHub links
-    Team.tsx        # 4-member team cards
-    FYP.tsx         # FYP guidance & mentorship section
-    Contact.tsx     # Contact form (opens WhatsApp) + direct links
-    Footer.tsx      # Simple dark footer
+    TabNav.tsx      # Floating glassmorphism navbar with scroll-aware active state & circular logo
+    Hero.tsx        # High-impact hero section with primary CTAs
+    Services.tsx    # Interactive service grid with WhatsApp integration
+    Projects.tsx    # 4-project showcase grid with live demo & GitHub links
+    Team.tsx        # 2-member team cards (Touseef Ur Rehman & Taha Farooq)
+    FYP.tsx         # Final Year Project guidance & mentorship section
+    Contact.tsx     # Direct contact form + WhatsApp & email links
+    Footer.tsx      # Minimal footer with circular brand logo
   data/
-    index.ts        # All content: services, projects, team, nav tabs
-  globals.css       # Design tokens, fonts, base styles
-  layout.tsx        # Root layout + metadata
+    index.ts        # All site content: services, projects, team, nav tabs
+  globals.css       # Base styles & global variables
+  theme.css         # UI UX Pro Max semantic color tokens (light mode first)
+  layout.tsx        # Root layout + site metadata
   page.tsx          # Single-page assembly
 public/
-  logo.jpeg         # DoIT logo
-  hero-bg.avif      # Hero background image
+  logo.png          # Duonex circular brand logo
+  touseef.jpg       # Touseef Ur Rehman profile photo
+  taha.png          # Taha Farooq profile photo
+  home.png          # Hero background image
   oceanscan.png     # Project screenshot
   ghs-khanpur.png   # Project screenshot
   bilal-clothes.png # Project screenshot
@@ -46,39 +50,31 @@ public/
 
 ---
 
-## Deployment (Vercel)
+## Deployment Options
 
-This site is ready to deploy as-is — no backend or environment variables needed for the frontend.
+### Option A: Static Hosting (InfinityFree, GitHub Pages, Netlify)
+1. Run static build:
+   ```bash
+   npm run build
+   ```
+2. Next.js generates an **`out/`** directory containing static HTML, CSS, JS, and image assets.
+3. For **InfinityFree**: Upload the contents of the local `out/` directory into your InfinityFree account's **`htdocs/`** folder via FTP (FileZilla) or Control Panel File Manager.
 
-**Steps:**
-
-1. Push this folder to a GitHub repository
-2. Go to [vercel.com](https://vercel.com) → **Add New Project**
-3. Import the repository
-4. Framework preset: **Next.js** (auto-detected)
-5. Click **Deploy** — done
-
-No `.env` variables required for the current version. Contact form opens WhatsApp directly.
-
----
-
-## Adding More Projects
-
-Edit `app/data/index.ts` — add an entry to the `projects` array and drop the screenshot in `public/`.
+### Option B: Vercel
+1. Push this workspace to a GitHub repository.
+2. Go to [vercel.com](https://vercel.com) → **Add New Project**.
+3. Import the repository and click **Deploy**.
 
 ---
 
-## Replacing Team Photos
+## Content Management
 
-Currently using initials avatars. When photos are ready:
-
-1. Add images to `public/` (e.g. `touseef.jpg`)
-2. In `app/data/index.ts` set `avatar: '/touseef.jpg'` for the team member
-3. In `app/components/Team.tsx` replace the initials `<div>` with `<Image src={m.avatar} .../>`
+- **Projects**: Edit `app/data/index.ts` — add entries to the `projects` array and place project screenshots in `public/`.
+- **Team**: Edit `app/data/index.ts` — update the `team` array (`name`, `role`, `bio`, `certs`, `avatar`).
 
 ---
 
-## Contact
+## Contact & Enquiries
 
-- Email: touseefurrehman5554@gmail.com
-- WhatsApp: +92 347 6992071
+- **Email:** touseefurrehman5554@gmail.com
+- **WhatsApp:** +92 347 6992071
