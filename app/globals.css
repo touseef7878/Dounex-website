@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import './theme.css';
+@import "tailwindcss";
+
+
+
+/* ─── Reset ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-white);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--text-dark);
+  font-weight: 700;
+}
+h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.03em; }
+h2 { font-size: clamp(24px, 3.5vw, 38px); line-height: 1.2; letter-spacing: -0.02em; }
+h3 { font-size: 18px; line-height: 1.4; letter-spacing: -0.01em; }
+
+section[id] { scroll-margin-top: 90px; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #F9FAFB; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 2px; }
+::selection { background: rgba(26,109,255,0.15); }
+
+/* ─── Animations ─────────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%,100% { opacity:1; }
+  50%      { opacity:.35; }
+}
+@keyframes fade-up {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
