@@ -11,7 +11,7 @@ export default function Hero() {
       minHeight: '100vh',
       display: 'flex',
       flexDirection: 'column',
-      background: 'var(--color-primary)',
+      background: '#040d18',
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -26,16 +26,16 @@ export default function Hero() {
           style={{ objectFit: 'cover', objectPosition: '68% center', opacity: 1 }}
           sizes="100vw"
         />
-        {/* Strong dark on left for text, lighter on right to show image */}
+        {/* Dark-left gradient overlay */}
         <div className="img-fade-left" style={{
           position: 'absolute', inset: 0,
-          background: 'linear-gradient(to right, #0F1117 0%, #0F1117 32%, rgba(15,17,23,0.65) 50%, rgba(15,17,23,0.20) 68%, rgba(15,17,23,0.05) 100%)',
+          background: 'linear-gradient(to right, #040d18 0%, #040d18 30%, rgba(4,13,24,0.72) 50%, rgba(4,13,24,0.25) 68%, rgba(4,13,24,0.05) 100%)',
           zIndex: 1,
         }} />
-        {/* Bottom fade */}
+        {/* Bottom fade into next section */}
         <div style={{
-          position: 'absolute', bottom: 0, left: 0, right: 0, height: 120,
-          background: 'linear-gradient(to top, #0F1117, transparent)', zIndex: 2,
+          position: 'absolute', bottom: 0, left: 0, right: 0, height: 160,
+          background: 'linear-gradient(to top, #040d18, transparent)', zIndex: 2,
         }} />
       </div>
 
@@ -56,16 +56,17 @@ export default function Hero() {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
               marginBottom: 24,
-              padding: '5px 12px',
-              background: 'rgba(26,109,255,0.12)',
-              border: '1px solid rgba(26,109,255,0.25)',
-              borderRadius: 20,
+              padding: '5px 14px',
+              background: 'rgba(0,255,180,0.08)',
+              border: '1px solid rgba(0,255,180,0.22)',
+              borderRadius: 100,
             }}
           >
             <span style={{
               width: 6, height: 6, borderRadius: '50%',
-              background: '#22C55E', flexShrink: 0,
+              background: '#00ffb4', flexShrink: 0,
               animation: 'pulse-dot 2.5s ease-in-out infinite',
+              boxShadow: '0 0 8px rgba(0,255,180,0.6)',
             }} />
             <span style={{
               fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500,
@@ -84,7 +85,10 @@ export default function Hero() {
           >
             Building the Future<br />
             with{' '}
-            <span style={{ color: 'var(--blue)' }}>Smart Software</span>
+            <span style={{
+              color: '#00ffb4',
+              textShadow: '0 0 24px rgba(0,255,180,0.4)',
+            }}>Smart Software</span>
           </motion.h1>
 
           {/* Subheading */}
@@ -94,7 +98,7 @@ export default function Hero() {
             transition={{ duration: 0.4, delay: 0.2 }}
             style={{
               fontFamily: 'var(--font-body)', fontSize: 17,
-              color: 'rgba(255,255,255,0.62)', lineHeight: 1.7,
+              color: 'rgba(255,255,255,0.55)', lineHeight: 1.7,
               maxWidth: 460, marginBottom: 36, fontWeight: 400,
             }}
           >
@@ -115,10 +119,12 @@ export default function Hero() {
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 7,
                 padding: '11px 24px',
-                background: 'var(--color-accent)', border: 'none', borderRadius: 7,
-                fontFamily: 'var(--font-body)', fontSize: 15, fontWeight: 500,
-                color: '#fff', cursor: 'pointer',
-                transition: 'background 150ms',
+                background: '#00ffb4',
+                border: 'none', borderRadius: 8,
+                fontFamily: 'var(--font-body)', fontSize: 15, fontWeight: 600,
+                color: '#040d18', cursor: 'pointer',
+                transition: 'background 150ms, transform 150ms',
+                boxShadow: '0 0 20px rgba(0,255,180,0.3)',
               }}
             >
               Our Services <ArrowRight size={15} />
@@ -131,7 +137,7 @@ export default function Hero() {
                 display: 'inline-flex', alignItems: 'center', gap: 7,
                 padding: '11px 24px',
                 background: 'none',
-                border: '1px solid var(--color-muted)', borderRadius: 7,
+                border: '1px solid rgba(255,255,255,0.2)', borderRadius: 8,
                 fontFamily: 'var(--font-body)', fontSize: 15, fontWeight: 400,
                 color: 'rgba(255,255,255,0.85)', cursor: 'pointer',
                 transition: 'border-color 150ms, background 150ms',
@@ -144,19 +150,15 @@ export default function Hero() {
       </div>
 
       <style>{`
-        .cta-primary:hover   { background: var(--blue-hover) !important; }
-        .cta-secondary:hover { border-color: rgba(255,255,255,0.4) !important; background: rgba(255,255,255,0.05) !important; }
+        .cta-primary:hover   { background: #00e6a0 !important; transform: translateY(-1px) !important; }
+        .cta-secondary:hover { border-color: rgba(0,255,180,0.35) !important; background: rgba(0,255,180,0.05) !important; }
 
         @media(max-width:860px){
           .img-fade-left {
-            background: rgba(15,17,23,0.82) !important;
+            background: rgba(4,13,24,0.88) !important;
           }
           .hero-content { padding: 70px 24px 36px !important; }
           .hero-copy    { max-width:100% !important; }
-        }
-        @media(max-width:520px){
-          .stats-row { grid-template-columns:1fr 1fr !important; gap:20px !important; padding:20px 24px !important; }
-          .stat-cell { border-right:none !important; padding:0 !important; }
         }
       `}</style>
     </section>

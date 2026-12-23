@@ -8,8 +8,8 @@ export const metadata: Metadata = {
     'A 2-person software studio specialising in ML pipelines, full-stack development, UI/UX design, and FYP guidance. We ship real, working systems.',
   keywords: ['ML engineering', 'full-stack development', 'FYP guidance', 'software studio', 'Pakistan'],
   icons: {
-    icon: '/logo.png',
-    apple: '/logo.png',
+    icon: '/logo.jpeg',
+    apple: '/logo.jpeg',
   },
   openGraph: {
     title: 'Duonex Software Solutions',

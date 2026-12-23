@@ -5,12 +5,12 @@ import { motion, useInView } from 'framer-motion';
 import { ArrowRight, ArrowDown, MessageSquare } from 'lucide-react';
 
 const steps = [
-  { num: '01', title: 'Topic Selection',   desc: 'Novel, feasible, impressive to evaluators.',            color: '#1A6DFF', bg: '#EBF2FF' },
-  { num: '02', title: 'Architecture',      desc: 'Schema, API, ML pipeline, deployment plan.',            color: '#7C3AED', bg: '#F3EEFF' },
-  { num: '03', title: 'Implementation',    desc: 'Production-grade code — built with you.',               color: '#0891B2', bg: '#E0F7FA' },
-  { num: '04', title: 'Documentation',     desc: 'IEEE reports, demo videos, presentations.',             color: '#059669', bg: '#ECFDF5' },
-  { num: '05', title: 'Mentorship',        desc: 'Weekly syncs to unblock and course-correct.',           color: '#D97706', bg: '#FFFBEB' },
-  { num: '06', title: 'Defence Prep',      desc: 'Mock viva, Q&A prep, presentation coaching.',          color: '#DC2626', bg: '#FEF2F2' },
+  { num: '01', title: 'Topic Selection',   desc: 'Novel, feasible, impressive to evaluators.' },
+  { num: '02', title: 'Architecture',      desc: 'Schema, API, ML pipeline, deployment plan.' },
+  { num: '03', title: 'Implementation',    desc: 'Production-grade code — built with you.' },
+  { num: '04', title: 'Documentation',     desc: 'IEEE reports, demo videos, presentations.' },
+  { num: '05', title: 'Mentorship',        desc: 'Weekly syncs to unblock and course-correct.' },
+  { num: '06', title: 'Defence Prep',      desc: 'Mock viva, Q&A prep, presentation coaching.' },
 ];
 
 const domains = [
@@ -27,24 +27,25 @@ function StepCard({ step, delay, inView }: { step: typeof steps[0]; delay: numbe
       transition={{ duration: 0.32, delay }}
       className="fyp-step-card"
       style={{
-        background: '#fff',
-        border: `2px solid ${step.bg}`,
+        background: 'rgba(255,255,255,0.03)',
+        border: '1px solid rgba(0,255,180,0.14)',
         borderRadius: 14,
-        padding: '18px 18px 18px 20px',
+        padding: '20px 18px 18px 20px',
         position: 'relative',
         display: 'flex', alignItems: 'flex-start', gap: 14,
-        transition: 'box-shadow 200ms, transform 200ms',
+        transition: 'box-shadow 200ms, transform 200ms, border-color 200ms',
         flex: '1 1 0',
         minWidth: 0,
       }}
     >
       {/* Number badge */}
       <div style={{
-        position: 'absolute', top: -12, left: 14,
-        background: step.color, color: '#fff',
-        fontFamily: 'var(--font-body)', fontSize: 10, fontWeight: 700,
+        position: 'absolute', top: -11, left: 14,
+        background: '#00ffb4', color: '#040d18',
+        fontFamily: 'var(--font-body)', fontSize: 10, fontWeight: 800,
         borderRadius: 20, padding: '2px 9px', letterSpacing: '0.06em',
         whiteSpace: 'nowrap',
+        boxShadow: '0 0 10px rgba(0,255,180,0.4)',
       }}>
         {step.num}
       </div>
@@ -52,21 +53,24 @@ function StepCard({ step, delay, inView }: { step: typeof steps[0]; delay: numbe
       {/* Dot icon */}
       <div style={{
         width: 34, height: 34, borderRadius: '50%',
-        background: step.bg, flexShrink: 0, marginTop: 6,
+        background: 'rgba(0,255,180,0.08)',
+        border: '1px solid rgba(0,255,180,0.2)',
+        flexShrink: 0, marginTop: 6,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
-        <div style={{ width: 10, height: 10, borderRadius: '50%', background: step.color, opacity: 0.85 }} />
+        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#00ffb4', opacity: 0.9 }} />
       </div>
 
       <div style={{ paddingTop: 4 }}>
         <div style={{
           fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 700,
-          color: '#111827', marginBottom: 4, letterSpacing: '-0.01em',
+          color: '#fff', marginBottom: 4, letterSpacing: '-0.01em',
         }}>
           {step.title}
         </div>
         <div style={{
-          fontFamily: 'var(--font-body)', fontSize: 12.5, color: '#6B7280', lineHeight: 1.55,
+          fontFamily: 'var(--font-body)', fontSize: 12.5,
+          color: 'rgba(255,255,255,0.5)', lineHeight: 1.55,
         }}>
           {step.desc}
         </div>
@@ -84,8 +88,8 @@ function HArrow({ delay, inView }: { delay: number; inView: boolean }) {
       transition={{ duration: 0.2, delay }}
       style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}
     >
-      <div style={{ width: 28, height: 2, background: '#D1D5DB' }} />
-      <ArrowRight size={13} color="#9CA3AF" strokeWidth={2} style={{ marginLeft: -3 }} />
+      <div style={{ width: 28, height: 1, background: 'rgba(0,255,180,0.25)' }} />
+      <ArrowRight size={13} color="rgba(0,255,180,0.5)" strokeWidth={2} style={{ marginLeft: -3 }} />
     </motion.div>
   );
 }
@@ -104,8 +108,8 @@ function VArrow({ delay, inView, alignRight }: { delay: number; inView: boolean;
         marginLeft: alignRight ? 0 : 104,
       }}
     >
-      <div style={{ width: 2, height: 24, background: '#D1D5DB' }} />
-      <ArrowDown size={13} color="#9CA3AF" strokeWidth={2} style={{ marginTop: -3 }} />
+      <div style={{ width: 1, height: 24, background: 'rgba(0,255,180,0.25)' }} />
+      <ArrowDown size={13} color="rgba(0,255,180,0.5)" strokeWidth={2} style={{ marginTop: -3 }} />
     </motion.div>
   );
 }
@@ -115,8 +119,20 @@ export default function FYP() {
   const inView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
-    <section id="fyp" ref={ref} style={{ background: '#fff', padding: '88px 40px' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+    <section id="fyp" ref={ref} style={{
+      background: '#040d18',
+      padding: '88px 40px',
+      position: 'relative',
+      overflow: 'hidden',
+    }}>
+      {/* Dot-grid background */}
+      <div aria-hidden="true" style={{
+        position: 'absolute', inset: 0, pointerEvents: 'none',
+        backgroundImage: 'radial-gradient(circle, rgba(0,255,180,0.055) 1px, transparent 1px)',
+        backgroundSize: '36px 36px',
+      }} />
+
+      <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
         {/* Header */}
         <motion.div
@@ -126,15 +142,20 @@ export default function FYP() {
           style={{ marginBottom: 56, textAlign: 'center' }}
         >
           <div style={{
-            fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 600,
-            color: 'var(--blue)', marginBottom: 10,
-            letterSpacing: '0.02em', textTransform: 'uppercase',
+            display: 'inline-block',
+            fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
+            color: '#00ffb4',
+            background: 'rgba(0,255,180,0.08)',
+            border: '1px solid rgba(0,255,180,0.22)',
+            borderRadius: 100, padding: '5px 16px',
+            letterSpacing: '0.16em', textTransform: 'uppercase',
+            marginBottom: 20,
           }}>
             For CS Students
           </div>
-          <h2 style={{ marginBottom: 10, color: '#111827' }}>FYP Guidance & Mentorship</h2>
+          <h2 style={{ marginBottom: 10, color: '#fff' }}>FYP Guidance & Mentorship</h2>
           <p style={{
-            fontFamily: 'var(--font-body)', color: '#6B7280',
+            fontFamily: 'var(--font-body)', color: 'rgba(255,255,255,0.45)',
             fontSize: 16, maxWidth: 480, margin: '0 auto', lineHeight: 1.65,
           }}>
             From idea to defence — a structured process that ships real, impressive projects.
@@ -143,7 +164,6 @@ export default function FYP() {
 
         {/* ── DESKTOP: snake flow diagram ── */}
         <div className="fyp-desktop">
-          {/* Row 1: 01 → 02 → 03 */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 0, marginBottom: 0 }}>
             <StepCard step={steps[0]} delay={0.05} inView={inView} />
             <HArrow delay={0.15} inView={inView} />
@@ -152,10 +172,8 @@ export default function FYP() {
             <StepCard step={steps[2]} delay={0.15} inView={inView} />
           </div>
 
-          {/* Down connector — right-aligned to reach step 03 */}
           <VArrow delay={0.28} inView={inView} alignRight />
 
-          {/* Row 2: 06 ← 05 ← 04  (reversed) */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 0, flexDirection: 'row-reverse', marginBottom: 0 }}>
             <StepCard step={steps[3]} delay={0.32} inView={inView} />
             <HArrow delay={0.38} inView={inView} />
@@ -175,15 +193,14 @@ export default function FYP() {
                   display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
                   marginLeft: 30, marginTop: 2,
                 }}>
-                  <div style={{ width: 2, height: 20, background: '#E5E7EB' }} />
+                  <div style={{ width: 1, height: 20, background: 'rgba(0,255,180,0.2)' }} />
                   <div style={{
                     width: 0, height: 0,
-                    borderLeft: '5px solid transparent',
-                    borderRight: '5px solid transparent',
-                    borderTop: '6px solid #D1D5DB',
-                    marginLeft: -4,
+                    borderLeft: '4px solid transparent',
+                    borderRight: '4px solid transparent',
+                    borderTop: '5px solid rgba(0,255,180,0.35)',
+                    marginLeft: -3,
                   }} />
-                  <div style={{ width: 2, height: 4, background: 'transparent' }} />
                 </div>
               )}
             </div>
@@ -201,8 +218,8 @@ export default function FYP() {
             transition={{ duration: 0.35, delay: 0.55 }}
           >
             <div style={{
-              fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 600,
-              color: '#9CA3AF', letterSpacing: '0.06em',
+              fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
+              color: 'rgba(255,255,255,0.35)', letterSpacing: '0.1em',
               textTransform: 'uppercase', marginBottom: 12,
             }}>
               Domains we mentor in
@@ -211,8 +228,10 @@ export default function FYP() {
               {domains.map(d => (
                 <span key={d} style={{
                   fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500,
-                  color: '#374151', background: '#F8F9FA',
-                  border: '1px solid #E5E7EB', borderRadius: 6, padding: '5px 12px',
+                  color: 'rgba(255,255,255,0.65)',
+                  background: 'rgba(255,255,255,0.04)',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  borderRadius: 6, padding: '5px 12px',
                 }}>{d}</span>
               ))}
             </div>
@@ -223,28 +242,32 @@ export default function FYP() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.35, delay: 0.6 }}
             style={{
-              background: '#fff', border: '1px solid #E5E7EB',
-              borderRadius: 14, padding: '24px 28px', minWidth: 260,
+              background: 'rgba(0,255,180,0.05)',
+              border: '1px solid rgba(0,255,180,0.18)',
+              borderRadius: 16, padding: '24px 28px', minWidth: 260,
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10 }}>
               <span style={{
                 width: 7, height: 7, borderRadius: '50%',
-                background: '#16A34A', animation: 'pulse-dot 2.5s ease-in-out infinite',
+                background: '#00ffb4',
+                animation: 'pulse-dot 2.5s ease-in-out infinite',
                 flexShrink: 0,
+                boxShadow: '0 0 8px rgba(0,255,180,0.5)',
               }} />
-              <span style={{ fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500, color: '#15803D' }}>
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500, color: '#00ffb4' }}>
                 Taking new FYP clients
               </span>
             </div>
             <h3 style={{
               fontFamily: 'var(--font-display)', fontSize: 17, fontWeight: 700,
-              color: '#111827', marginBottom: 7, letterSpacing: '-0.01em',
+              color: '#fff', marginBottom: 7, letterSpacing: '-0.01em',
             }}>
               Ready to start?
             </h3>
             <p style={{
-              fontFamily: 'var(--font-body)', fontSize: 13.5, color: '#6B7280',
+              fontFamily: 'var(--font-body)', fontSize: 13.5,
+              color: 'rgba(255,255,255,0.45)',
               lineHeight: 1.6, marginBottom: 18,
             }}>
               Send your university & topic ideas. We reply within 24 hours.
@@ -255,9 +278,10 @@ export default function FYP() {
               className="fyp-btn"
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 8,
-                padding: '10px 20px', background: 'var(--blue)', borderRadius: 8,
-                fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 500,
-                color: '#fff', textDecoration: 'none', transition: 'background 150ms',
+                padding: '10px 20px', background: '#00ffb4', borderRadius: 8,
+                fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 600,
+                color: '#040d18', textDecoration: 'none', transition: 'background 150ms, transform 150ms',
+                boxShadow: '0 0 16px rgba(0,255,180,0.3)',
               }}
             >
               <MessageSquare size={15} /> WhatsApp us
@@ -267,21 +291,19 @@ export default function FYP() {
       </div>
 
       <style>{`
-        .fyp-btn:hover { background: var(--blue-hover) !important; }
+        .fyp-btn:hover { background: #00e6a0 !important; transform: translateY(-1px) !important; }
         .fyp-step-card:hover {
-          box-shadow: 0 6px 20px rgba(0,0,0,0.08) !important;
+          box-shadow: 0 6px 24px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,255,180,0.18) !important;
+          border-color: rgba(0,255,180,0.28) !important;
           transform: translateY(-2px) !important;
         }
 
-        /* desktop: show snake diagram, hide vertical timeline */
         .fyp-desktop { display: block; }
         .fyp-mobile  { display: none; }
 
         @media(max-width:760px){
-          /* hide snake, show vertical timeline */
           .fyp-desktop { display: none !important; }
           .fyp-mobile  { display: flex !important; flex-direction: column; gap: 0; }
-
           .fyp-bottom {
             grid-template-columns: 1fr !important;
             gap: 28px !important;

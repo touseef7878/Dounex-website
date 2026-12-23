@@ -14,8 +14,8 @@ html {
 }
 
 body {
-  background: var(--bg-white);
-  color: var(--text-dark);
+  background: var(--bg-dark);
+  color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
@@ -24,7 +24,7 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  color: var(--text-dark);
+  color: var(--text-primary);
   font-weight: 700;
 }
 h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.03em; }
@@ -34,9 +34,10 @@ h3 { font-size: 18px; line-height: 1.4; letter-spacing: -0.01em; }
 section[id] { scroll-margin-top: 90px; }
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #F9FAFB; }
-::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 2px; }
-::selection { background: rgba(26,109,255,0.15); }
+::-webkit-scrollbar-track { background: #040d18; }
+::-webkit-scrollbar-thumb { background: rgba(0,255,180,0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,255,180,0.5); }
+::selection { background: rgba(0,255,180,0.2); }
 
 /* ─── Animations ─────────────────────────────────────────────────── */
 @keyframes pulse-dot {
@@ -46,4 +47,8 @@ section[id] { scroll-margin-top: 90px; }
 @keyframes fade-up {
   from { opacity:0; transform:translateY(16px); }
   to   { opacity:1; transform:translateY(0); }
+}
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 14px rgba(0,255,180,0.25); }
+  50%      { box-shadow: 0 0 28px rgba(0,255,180,0.45); }
 }

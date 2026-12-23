@@ -1,14 +1,13 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import Image from 'next/image';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { Brain, Layers, Pen, GraduationCap, BookOpen, MessageSquare, Plus, Minus } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Brain, Layers, Pen, GraduationCap, BookOpen, MessageSquare } from 'lucide-react';
 import { services } from '@/app/data';
 
 const iconMap = { Brain, Layers, Pen, GraduationCap, BookOpen, MessageSquare };
 
-/* Map service id → image file */
 const serviceImages: Record<string, string> = {
   '001': '/ml.jpg',
   '002': '/full stack dev.jpg',
@@ -75,190 +74,94 @@ const details: Record<string, { bullets: string[]; cta: string }> = {
   },
 };
 
-function ServiceRow({ svc, index, total }: {
-  svc: typeof services[number];
+function ServiceItem({
+  svc,
+  index,
+}: {
+  svc: (typeof services)[number];
   index: number;
-  total: number;
 }) {
-  const [open, setOpen] = useState(false);
-  const Icon  = iconMap[svc.icon as keyof typeof iconMap];
-  const d     = details[svc.id];
-  const img   = serviceImages[svc.id];
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0.8]);
+  const y = useTransform(scrollYProgress, [0, 0.15], [40, 0]);
 
-  const rowRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: rowRef,
-    offset: ['start end', 'end start'],
-  });
-  const opacity = useTransform(scrollYProgress, [0, 0.12, 0.85, 1], [0, 1, 1, 0.7]);
-  const y       = useTransform(scrollYProgress, [0, 0.12], [20, 0]);
-
+  const Icon = iconMap[svc.icon as keyof typeof iconMap];
+  const d = details[svc.id];
+  const img = serviceImages[svc.id];
+  const isEven = index % 2 === 1;
+  const num = String(index + 1).padStart(2, '0');
   const waMsg = `https://wa.me/923476992071?text=${encodeURIComponent(`Hi Duonex, I'm interested in: ${svc.title}`)}`;
 
   return (
-    <motion.div ref={rowRef} style={{ opacity, y }}>
-      <div
-        className="svc-row-inner"
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1.3fr',
-          borderBottom: '1px solid #E5E7EB',
-          minHeight: 280,
-        }}
-      >
-        {/* ── LEFT: image background + number + icon + title + tags ── */}
-        <div className="svc-col-left" style={{
-          position: 'relative',
-          overflow: 'hidden',
-          borderRight: '1px solid #E5E7EB',
-          minHeight: 260,
-        }}>
-          {/* Background image */}
+    <motion.div
+      ref={ref}
+      style={{ opacity, y }}
+      className={`svc-item ${isEven ? 'svc-item--even' : 'svc-item--odd'}`}
+    >
+      {/* Image panel */}
+      <div className="svc-image-panel">
+        <div className="svc-image-wrap">
           <Image
             src={img}
             alt={svc.title}
             fill
-            sizes="(max-width:960px) 50vw, 33vw"
-            style={{ objectFit: 'cover', objectPosition: 'center', transition: 'transform 400ms ease' }}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
             className="svc-img"
           />
-          {/* Dark overlay so text is readable */}
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: 'linear-gradient(135deg, rgba(10,15,30,0.82) 0%, rgba(10,15,30,0.55) 100%)',
-          }} />
-
-          {/* Content on top */}
-          <div style={{
-            position: 'relative', zIndex: 2,
-            padding: '36px 32px',
-            height: '100%',
-            display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-          }}>
-            {/* Top: number + icon + title */}
-            <div>
-              <div style={{
-                fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
-                color: 'rgba(255,255,255,0.5)', letterSpacing: '0.12em',
-                marginBottom: 20, textTransform: 'uppercase',
-              }}>
-                {String(index + 1).padStart(2, '0')}
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 0 }}>
-                <div style={{
-                  width: 40, height: 40, borderRadius: 10,
-                  background: 'rgba(255,255,255,0.15)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  flexShrink: 0,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
-                  {Icon && <Icon size={19} color="#fff" strokeWidth={2} />}
-                </div>
-                <h3 style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(17px, 2vw, 22px)',
-                  fontWeight: 700, color: '#fff',
-                  lineHeight: 1.25, letterSpacing: '-0.02em',
-                  margin: 0,
-                }}>
-                  {svc.title}
-                </h3>
-              </div>
-            </div>
-
-            {/* Bottom: tags */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-              {svc.tags.map(tag => (
-                <span key={tag} style={{
-                  fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 500,
-                  color: 'rgba(255,255,255,0.9)',
-                  background: 'rgba(255,255,255,0.12)',
-                  backdropFilter: 'blur(4px)',
-                  border: '1px solid rgba(255,255,255,0.18)',
-                  borderRadius: 5, padding: '3px 9px',
-                }}>{tag}</span>
-              ))}
-            </div>
-          </div>
+          {/* Overlay */}
+          <div className="svc-image-overlay" />
+          {/* Corner number badge */}
+          <div className="svc-num-badge">{num}</div>
         </div>
+      </div>
 
-        {/* ── MIDDLE: description + expand ── */}
-        <div className="svc-col-mid" style={{
-          padding: '44px 40px',
-          borderRight: '1px solid #E5E7EB',
-          display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 16,
-        }}>
-          <p style={{
-            fontFamily: 'var(--font-body)', fontSize: 15, color: '#4B5563',
-            lineHeight: 1.75, margin: 0,
-          }}>
-            {svc.description}
-          </p>
-
-          <div>
-            <button
-              onClick={() => setOpen(v => !v)}
-              className="svc-expand-btn"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6,
-                background: 'none', border: '1px solid #D1D5DB',
-                borderRadius: 7, padding: '7px 13px',
-                cursor: 'pointer',
-                fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500,
-                color: '#374151',
-                transition: 'border-color 150ms, background 150ms',
-              }}
-            >
-              {open ? <><Minus size={12} /> Less</> : <><Plus size={12} /> What&apos;s included</>}
-            </button>
-
-            <AnimatePresence initial={false}>
-              {open && (
-                <motion.div
-                  key="detail"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.26, ease: [0.4, 0, 0.2, 1] }}
-                  style={{ overflow: 'hidden' }}
-                >
-                  <div style={{ paddingTop: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    {d.bullets.map((b, bi) => (
-                      <div key={bi} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                        <span style={{
-                          width: 4, height: 4, borderRadius: '50%',
-                          background: 'var(--blue)', flexShrink: 0, marginTop: 8,
-                        }} />
-                        <span style={{
-                          fontFamily: 'var(--font-body)', fontSize: 13.5,
-                          color: '#4B5563', lineHeight: 1.65,
-                        }}>{b}</span>
-                      </div>
-                    ))}
-                    <a
-                      href={waMsg}
-                      target="_blank" rel="noopener noreferrer"
-                      className="svc-cta-link"
-                      style={{
-                        display: 'inline-flex', alignItems: 'center', gap: 6,
-                        marginTop: 4, padding: '8px 18px',
-                        background: 'var(--blue)', borderRadius: 7,
-                        fontFamily: 'var(--font-body)', fontSize: 13.5, fontWeight: 500,
-                        color: '#fff', textDecoration: 'none', width: 'fit-content',
-                        transition: 'background 150ms',
-                      }}
-                    >
-                      {d.cta} →
-                    </a>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+      {/* Timeline node (hidden on mobile, sits in center column) */}
+      <div className="svc-node-col">
+        <div className="svc-node">
+          <span className="svc-node-label">{num}</span>
         </div>
+      </div>
 
+      {/* Content panel */}
+      <div className="svc-content-panel">
+        <div className="svc-content-inner">
+          {/* Icon + title */}
+          <div className="svc-title-row">
+            <div className="svc-icon-wrap">
+              {Icon && <Icon size={18} strokeWidth={2} />}
+            </div>
+            <h3 className="svc-title">
+              <span className="svc-title-num">{num} //</span> {svc.title}
+            </h3>
+          </div>
+
+          {/* Description */}
+          <p className="svc-desc">{svc.description}</p>
+
+          {/* Bullets */}
+          <div className="svc-bullets">
+            {d.bullets.map((b, bi) => (
+              <div key={bi} className="svc-bullet">
+                <span className="svc-bullet-dot" />
+                <span>{b}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Tags */}
+          <div className="svc-tags">
+            {svc.tags.map(tag => (
+              <span key={tag} className="svc-tag">{tag}</span>
+            ))}
+          </div>
+
+          {/* CTA */}
+          <a href={waMsg} target="_blank" rel="noopener noreferrer" className="svc-cta">
+            {d.cta} →
+          </a>
+        </div>
       </div>
     </motion.div>
   );
@@ -266,61 +169,405 @@ function ServiceRow({ svc, index, total }: {
 
 export default function Services() {
   return (
-    <section id="services" style={{ background: '#fff', padding: '0 40px' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+    <section id="services" className="svc-section">
+      {/* Background grid pattern */}
+      <div className="svc-bg-grid" aria-hidden="true" />
 
+      <div className="svc-container">
         {/* Header */}
-        <div className="svc-header" style={{ padding: '80px 0 48px', maxWidth: 560 }}>
-          <div style={{
-            fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 600,
-            color: 'var(--blue)', marginBottom: 12, letterSpacing: '0.02em',
-            textTransform: 'uppercase',
-          }}>
-            What we do
-          </div>
-          <h2 style={{ marginBottom: 14, color: '#111827' }}>Our Services</h2>
-          <p style={{
-            fontFamily: 'var(--font-body)', fontSize: 16, color: '#6B7280',
-            lineHeight: 1.7, maxWidth: 460,
-          }}>
+        <div className="svc-header">
+          <div className="svc-header-badge">Services</div>
+          <h2 className="svc-header-title">What We Offer</h2>
+          <p className="svc-header-sub">
             End-to-end software — from production ML systems to FYP guidance.
-            Click <strong style={{ color: '#374151', fontWeight: 600 }}>+</strong> on any service to see what&apos;s included.
           </p>
         </div>
 
-        {/* Rows */}
-        <div style={{ paddingBottom: 80 }}>
+        {/* Timeline wrapper */}
+        <div className="svc-timeline">
+          {/* Vertical spine line */}
+          <div className="svc-spine" aria-hidden="true" />
+
           {services.map((svc, i) => (
-            <ServiceRow key={svc.id} svc={svc} index={i} total={services.length} />
+            <ServiceItem key={svc.id} svc={svc} index={i} />
           ))}
         </div>
       </div>
 
       <style>{`
-        .svc-expand-btn:hover { border-color: #9CA3AF !important; background: #F9FAFB !important; }
-        .svc-cta-link:hover   { background: var(--blue-hover) !important; }
-        .svc-row-inner:hover .svc-img { transform: scale(1.05) !important; }
+        /* ── Section ──────────────────────────────── */
+        .svc-section {
+          position: relative;
+          background: #040d18;
+          padding: 0 0 100px;
+          overflow: hidden;
+        }
 
-        @media(max-width:620px){
-          .svc-row-inner {
-            grid-template-columns: 1fr !important;
-          }
-          /* image-left panel: fixed height on mobile so image shows */
-          .svc-col-left {
-            min-height: 220px !important;
-            border-right: none !important;
-            border-bottom: 1px solid #E5E7EB !important;
-          }
-          .svc-col-mid {
-            padding: 24px 20px 32px 20px !important;
-            border-right: none !important;
-          }
-          #services {
-            padding-left: 0 !important;
-            padding-right: 0 !important;
+        /* Subtle dot-grid background */
+        .svc-bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            radial-gradient(circle, rgba(0,255,180,0.07) 1px, transparent 1px);
+          background-size: 36px 36px;
+          pointer-events: none;
+          z-index: 0;
+        }
+
+        .svc-container {
+          position: relative;
+          z-index: 1;
+          max-width: 1180px;
+          margin: 0 auto;
+          padding: 0 24px;
+        }
+
+        /* ── Header ───────────────────────────────── */
+        .svc-header {
+          text-align: center;
+          padding: 90px 0 70px;
+        }
+        .svc-header-badge {
+          display: inline-block;
+          font-family: var(--font-body);
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #00ffb4;
+          background: rgba(0,255,180,0.08);
+          border: 1px solid rgba(0,255,180,0.25);
+          border-radius: 100px;
+          padding: 5px 16px;
+          margin-bottom: 20px;
+        }
+        .svc-header-title {
+          font-family: var(--font-display);
+          font-size: clamp(36px, 6vw, 64px);
+          font-weight: 800;
+          color: #fff;
+          letter-spacing: -0.03em;
+          line-height: 1.1;
+          margin: 0 0 16px;
+        }
+        .svc-header-sub {
+          font-family: var(--font-body);
+          font-size: 16px;
+          color: rgba(255,255,255,0.45);
+          max-width: 460px;
+          margin: 0 auto;
+          line-height: 1.65;
+        }
+
+        /* ── Timeline wrapper ─────────────────────── */
+        .svc-timeline {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+        }
+
+        /* Vertical spine */
+        .svc-spine {
+          position: absolute;
+          left: 50%;
+          top: 0;
+          bottom: 0;
+          width: 1px;
+          transform: translateX(-50%);
+          background: linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgba(0,255,180,0.3) 8%,
+            rgba(0,255,180,0.3) 92%,
+            transparent 100%
+          );
+          z-index: 0;
+        }
+
+        /* ── Each service row ─────────────────────── */
+        .svc-item {
+          position: relative;
+          display: grid;
+          grid-template-columns: 1fr 60px 1fr;
+          align-items: center;
+          gap: 0;
+          min-height: 340px;
+          padding: 32px 0;
+        }
+
+        /* Even rows: content left, image right */
+        .svc-item--even .svc-image-panel { order: 3; }
+        .svc-item--even .svc-node-col    { order: 2; }
+        .svc-item--even .svc-content-panel { order: 1; }
+
+        /* ── Image panel ──────────────────────────── */
+        .svc-image-panel {
+          padding: 0 20px;
+        }
+        .svc-image-wrap {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16/10;
+          border-radius: 14px;
+          overflow: hidden;
+          border: 1px solid rgba(0,255,180,0.12);
+          box-shadow: 0 0 40px rgba(0,255,180,0.06);
+        }
+        .svc-img {
+          transition: transform 500ms ease;
+        }
+        .svc-image-wrap:hover .svc-img {
+          transform: scale(1.05);
+        }
+        .svc-image-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(4,13,24,0.55) 0%, rgba(4,13,24,0.2) 100%);
+          z-index: 1;
+        }
+        .svc-num-badge {
+          position: absolute;
+          top: 14px;
+          left: 14px;
+          z-index: 2;
+          font-family: var(--font-display);
+          font-size: 11px;
+          font-weight: 700;
+          color: #00ffb4;
+          letter-spacing: 0.1em;
+          background: rgba(0,255,180,0.1);
+          border: 1px solid rgba(0,255,180,0.2);
+          border-radius: 6px;
+          padding: 3px 9px;
+        }
+
+        /* ── Node column ──────────────────────────── */
+        .svc-node-col {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          z-index: 2;
+        }
+        .svc-node {
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          background: #040d18;
+          border: 2px solid #00ffb4;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 0 18px rgba(0,255,180,0.35), 0 0 40px rgba(0,255,180,0.1);
+          flex-shrink: 0;
+        }
+        .svc-node-label {
+          font-family: var(--font-display);
+          font-size: 12px;
+          font-weight: 700;
+          color: #00ffb4;
+          letter-spacing: 0.05em;
+        }
+
+        /* ── Content panel ────────────────────────── */
+        .svc-content-panel {
+          padding: 0 20px;
+        }
+        .svc-content-inner {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .svc-title-row {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .svc-icon-wrap {
+          width: 38px;
+          height: 38px;
+          border-radius: 10px;
+          background: rgba(0,255,180,0.08);
+          border: 1px solid rgba(0,255,180,0.2);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #00ffb4;
+          flex-shrink: 0;
+        }
+        .svc-title {
+          font-family: var(--font-display);
+          font-size: clamp(18px, 2.2vw, 24px);
+          font-weight: 700;
+          color: #fff;
+          margin: 0;
+          line-height: 1.2;
+          letter-spacing: -0.02em;
+        }
+        .svc-title-num {
+          color: #00ffb4;
+          font-weight: 800;
+        }
+
+        .svc-desc {
+          font-family: var(--font-body);
+          font-size: 14px;
+          color: rgba(255,255,255,0.5);
+          line-height: 1.7;
+          margin: 0;
+          max-width: 420px;
+        }
+
+        .svc-bullets {
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+        .svc-bullet {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          font-family: var(--font-body);
+          font-size: 13px;
+          color: rgba(255,255,255,0.65);
+          line-height: 1.55;
+        }
+        .svc-bullet-dot {
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background: #00ffb4;
+          flex-shrink: 0;
+          margin-top: 5px;
+        }
+
+        .svc-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .svc-tag {
+          font-family: var(--font-body);
+          font-size: 11px;
+          font-weight: 500;
+          color: rgba(255,255,255,0.7);
+          background: rgba(255,255,255,0.05);
+          border: 1px solid rgba(255,255,255,0.1);
+          border-radius: 5px;
+          padding: 3px 10px;
+          letter-spacing: 0.02em;
+        }
+
+        .svc-cta {
+          display: inline-flex;
+          align-items: center;
+          width: fit-content;
+          font-family: var(--font-body);
+          font-size: 13px;
+          font-weight: 600;
+          color: #040d18;
+          background: #00ffb4;
+          border-radius: 7px;
+          padding: 8px 18px;
+          text-decoration: none;
+          transition: background 150ms, transform 150ms;
+          letter-spacing: 0.01em;
+          margin-top: 2px;
+        }
+        .svc-cta:hover {
+          background: #00e6a0;
+          transform: translateY(-1px);
+        }
+
+        /* ── Diagonal section divider ─────────────── */
+        .svc-item:not(:last-child)::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 60%;
+          height: 1px;
+          background: linear-gradient(
+            to right,
+            transparent,
+            rgba(0,255,180,0.15) 30%,
+            rgba(0,255,180,0.15) 70%,
+            transparent
+          );
+        }
+
+        /* ── Mobile ───────────────────────────────── */
+        @media (max-width: 768px) {
+          .svc-section {
+            padding-bottom: 60px;
           }
           .svc-header {
-            padding: 48px 16px 28px 16px !important;
+            padding: 60px 0 44px;
+          }
+          .svc-spine {
+            left: 20px;
+          }
+          .svc-item {
+            grid-template-columns: 40px 1fr;
+            grid-template-rows: auto auto;
+            gap: 0;
+            padding: 20px 0 32px;
+            min-height: unset;
+          }
+          /* On mobile: node top-left, content top-right, image below full width */
+          .svc-item--odd .svc-node-col,
+          .svc-item--even .svc-node-col {
+            order: 1;
+            grid-row: 1;
+            grid-column: 1;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding-top: 4px;
+          }
+          .svc-item--odd .svc-content-panel,
+          .svc-item--even .svc-content-panel {
+            order: 2;
+            grid-row: 1;
+            grid-column: 2;
+            padding: 0 0 0 16px;
+          }
+          .svc-item--odd .svc-image-panel,
+          .svc-item--even .svc-image-panel {
+            order: 3;
+            grid-row: 2;
+            grid-column: 1 / -1;
+            padding: 16px 0 0 56px;
+          }
+          .svc-node {
+            width: 36px;
+            height: 36px;
+          }
+          .svc-node-label {
+            font-size: 10px;
+          }
+          .svc-content-panel {
+            padding: 0 0 0 16px;
+          }
+          .svc-item:not(:last-child)::after {
+            display: none;
+          }
+        }
+
+        /* ── Tablet (769–1024px) ──────────────────── */
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .svc-item {
+            grid-template-columns: 1fr 52px 1fr;
+            padding: 24px 0;
+          }
+          .svc-image-panel,
+          .svc-content-panel {
+            padding: 0 14px;
+          }
+          .svc-title {
+            font-size: 19px;
           }
         }
       `}</style>
