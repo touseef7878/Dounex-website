@@ -105,14 +105,14 @@ export const team = [
     role: 'ML Engineer & Full-Stack',
     bio: 'Builds end-to-end ML pipelines and production web systems. Specialises in turning research into deployed, working software.',
     certs: ['PyTorch', 'Next.js', 'Supabase'],
-    avatar: '/touseef.jpg',
+    avatar: '/Passport-Style Portrait on White Background.png',
   },
   {
-    name: 'Taha Farooq',
+    name: 'Abdur Rehman',
     role: 'Full-Stack & Systems Engineer',
     bio: 'Specialises in building modern web applications, clean architecture, and robust system solutions.',
     certs: ['Next.js', 'React', 'Node.js'],
-    avatar: '/taha.png',
+    avatar: '/abdurrehman.png',
   },
 ] as const;
 
