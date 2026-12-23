@@ -2,8 +2,7 @@
 
 Marketing and portfolio website for **Duonex**, a 2-person software studio specialising in ML engineering, full-stack development, UI/UX design, FYP guidance, and tech consultation.
 
-**Live Website:** [http://dounex.site.je/](http://dounex.site.je/)  
-**Tech Stack:** Next.js 16 (App Router) · Tailwind CSS v4 · Framer Motion · UI UX Pro Max Design Tokens
+**Tech Stack:** Next.js 16 · Tailwind CSS v4 · Framer Motion · TypeScript
 
 ---
 
@@ -14,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the development site.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
@@ -23,58 +22,135 @@ Open [http://localhost:3000](http://localhost:3000) to view the development site
 ```
 app/
   components/
-    TabNav.tsx      # Floating glassmorphism navbar with scroll-aware active state & circular logo
-    Hero.tsx        # High-impact hero section with primary CTAs
-    Services.tsx    # Interactive service grid with WhatsApp integration
-    Projects.tsx    # 4-project showcase grid with live demo & GitHub links
-    Team.tsx        # 2-member team cards (Touseef Ur Rehman & Taha Farooq)
-    FYP.tsx         # Final Year Project guidance & mentorship section
-    Contact.tsx     # Direct contact form + WhatsApp & email links
-    Footer.tsx      # Minimal footer with circular brand logo
+    TabNav.tsx      # Dark glass floating navbar — scroll-aware active state, mobile drawer
+    Hero.tsx        # Full-screen hero with background image, teal accent CTAs
+    Services.tsx    # Numbered timeline layout — alternating image/content rows
+    Projects.tsx    # 4-project card grid with live demo & GitHub links
+    Team.tsx        # 2-member team cards (Touseef Ur Rehman & Abdur Rehman)
+    FYP.tsx         # FYP guidance — snake-flow diagram + domain list + CTA card
+    Contact.tsx     # Email copy card, info chips, WhatsApp/email CTA card
+    Footer.tsx      # Minimal footer with logo and copyright
+    ThemeProvider.tsx  # Theme context (currently dark-only)
+    ThemeToggle.tsx    # Theme toggle button
   data/
-    index.ts        # All site content: services, projects, team, nav tabs
-  globals.css       # Base styles & global variables
-  theme.css         # UI UX Pro Max semantic color tokens (light mode first)
-  layout.tsx        # Root layout + site metadata
+    index.ts        # All site content: services, projects, team, navTabs
+  globals.css       # Base styles, reset, animations
+  theme.css         # CSS custom properties — dark navy + glowing teal scheme
+  layout.tsx        # Root layout, metadata, favicon, Google Fonts
   page.tsx          # Single-page assembly
 public/
-  logo.png          # Duonex circular brand logo
-  touseef.jpg       # Touseef Ur Rehman profile photo
-  taha.png          # Taha Farooq profile photo
-  home.png          # Hero background image
-  oceanscan.png     # Project screenshot
-  ghs-khanpur.png   # Project screenshot
-  bilal-clothes.png # Project screenshot
-  hitec-library.png # Project screenshot
+  logo.jpeg                                    # Duonex brand logo (navbar + favicon)
+  home.png                                     # Hero section background image
+  Passport-Style Portrait on White Background.png  # Touseef Ur Rehman photo
+  abdurrehman.png                              # Abdur Rehman photo
+  ml.jpg                                       # Services — ML Engineering
+  full stack dev.jpg                           # Services — Full-Stack Development
+  uiux.jpg                                     # Services — UI/UX Design
+  fyp.jpg                                      # Services — FYP Guidance
+  teach and courses.jpg                        # Services — Teaching & Courses
+  consultation.jpg                             # Services — Tech Consultation
+  oceanscan.png                                # Project — OceanScan AI
+  ghs-khanpur.png                              # Project — GHS Khanpur
+  bilal-clothes.png                            # Project — Bilal Clothes
+  hitec-library.png                            # Project — HITEC Library
 ```
 
 ---
 
-## Deployment Options
+## Color Scheme
 
-### Option A: Static Hosting (InfinityFree, GitHub Pages, Netlify)
-1. Run static build:
-   ```bash
-   npm run build
-   ```
-2. Next.js generates an **`out/`** directory containing static HTML, CSS, JS, and image assets.
-3. For **InfinityFree**: Upload the contents of the local `out/` directory into your InfinityFree account's **`htdocs/`** folder via FTP (FileZilla) or Control Panel File Manager.
+The entire site uses a single dark palette:
 
-### Option B: Vercel
-1. Push this workspace to a GitHub repository.
-2. Go to [vercel.com](https://vercel.com) → **Add New Project**.
-3. Import the repository and click **Deploy**.
+| Token | Value | Role |
+|---|---|---|
+| Background | `#040d18` | All sections, body |
+| Accent | `#00ffb4` | Badges, CTAs, borders, glows |
+| Accent hover | `#00e6a0` | Button hover |
+| White text | `#ffffff` | Headings |
+| Muted text | `rgba(255,255,255,0.45–0.65)` | Body copy |
+| Glass cards | `rgba(255,255,255,0.03–0.05)` | Card surfaces |
+
+All CSS variables are defined in `app/theme.css`.
+
+---
+
+## Sections
+
+| Section | File | Description |
+|---|---|---|
+| Navbar | `TabNav.tsx` | Fixed top bar, scroll-active links, mobile drawer |
+| Hero | `Hero.tsx` | Full-height landing with background image |
+| Services | `Services.tsx` | Numbered timeline, 6 services, alternating layout |
+| Projects | `Projects.tsx` | 2-column card grid, 4 live projects |
+| Team | `Team.tsx` | 2-column cards (desktop), marquee scroll (mobile) |
+| FYP | `FYP.tsx` | 6-step snake diagram, domain tags, WhatsApp CTA |
+| Contact | `Contact.tsx` | Email card, location/hours chips, WhatsApp button |
+| Footer | `Footer.tsx` | Logo + tagline + copyright |
 
 ---
 
 ## Content Management
 
-- **Projects**: Edit `app/data/index.ts` — add entries to the `projects` array and place project screenshots in `public/`.
-- **Team**: Edit `app/data/index.ts` — update the `team` array (`name`, `role`, `bio`, `certs`, `avatar`).
+All site content lives in **`app/data/index.ts`**. No other files need changing for content updates.
+
+### Add a project
+```ts
+// app/data/index.ts → projects array
+{
+  id: 'p005',
+  name: 'Your Project',
+  tagline: 'One-line description.',
+  description: 'Full description shown on the card.',
+  image: '/your-screenshot.png',   // place image in public/
+  tags: ['Next.js', 'Supabase'],
+  github: 'https://github.com/...',
+  live: 'https://yourproject.vercel.app/',
+},
+```
+
+### Update team members
+```ts
+// app/data/index.ts → team array
+{
+  name: 'Full Name',
+  role: 'Role Title',
+  bio: 'Short bio shown on the card.',
+  certs: ['Tech1', 'Tech2', 'Tech3'],
+  avatar: '/photo.png',   // place image in public/
+},
+```
+
+### Update services
+```ts
+// app/data/index.ts → services array
+// Icons available: Brain, Layers, Pen, GraduationCap, BookOpen, MessageSquare
+// Service images: place in public/ and add to serviceImages map in Services.tsx
+```
 
 ---
 
-## Contact & Enquiries
+## Deployment
+
+### Vercel (recommended)
+1. Push to GitHub.
+2. Import the repo at [vercel.com](https://vercel.com) → **Add New Project** → **Deploy**.
+3. Vercel auto-detects Next.js and deploys with zero config.
+
+### Static export (Netlify, GitHub Pages, shared hosting)
+```bash
+npm run build
+```
+This produces an **`out/`** directory (configured in `next.config.ts` via `output: 'export'`).
+
+- **Netlify:** Drag and drop the `out/` folder at [app.netlify.com/drop](https://app.netlify.com/drop).
+- **GitHub Pages:** Push `out/` contents to the `gh-pages` branch.
+- **Shared hosting (InfinityFree etc.):** Upload `out/` contents into `htdocs/` via FTP.
+
+> **Note:** `next/image` optimisation is disabled (`unoptimized: true`) for static export compatibility.
+
+---
+
+## Contact
 
 - **Email:** touseefurrehman5554@gmail.com
 - **WhatsApp:** +92 347 6992071
