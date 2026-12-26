@@ -8,6 +8,7 @@ const EMAIL = 'touseefurrehman5554@gmail.com';
 const WA    = 'https://wa.me/923476992071';
 
 export default function Contact() {
+  const EASE_OUT = [0.22, 1, 0.36, 1] as const;
   const ref    = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
   const [copied, setCopied] = useState(false);
@@ -26,9 +27,9 @@ export default function Contact() {
       <div className="contact-container">
         {/* Headline */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.55, ease: EASE_OUT }}
           className="contact-heading-wrap"
         >
           <div className="contact-eyebrow">
@@ -98,9 +99,9 @@ export default function Contact() {
 
           {/* RIGHT — CTA card */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.38, delay: 0.18 }}
+            transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.18 }}
           >
             <div className="contact-cta-card">
               <div aria-hidden="true" className="cta-glow-top" />
@@ -198,12 +199,13 @@ export default function Contact() {
           background: rgba(255,255,255,0.04);
           border: 1px solid rgba(255,255,255,0.09);
           border-radius: 14px; cursor: pointer; text-align: left;
-          transition: background 150ms, border-color 150ms;
-          width: 100%;
+          transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+          width: 100%; will-change: transform;
         }
         .email-card:hover {
           background: rgba(255,255,255,0.07);
           border-color: rgba(0,255,180,0.2);
+          transform: translateY(-1px);
         }
         .email-card-top {
           display: flex; align-items: center; justify-content: space-between;
@@ -312,24 +314,32 @@ export default function Contact() {
           display: flex; align-items: center; justify-content: center; gap: 8px;
           padding: 10px 16px; border-radius: 9px;
           font-family: var(--font-body); font-size: 13px; font-weight: 500;
-          text-decoration: none; transition: background 150ms, transform 150ms;
-          min-height: 42px;
+          text-decoration: none;
+          transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+          min-height: 42px; will-change: transform;
         }
         .cta-btn--ghost {
           background: rgba(255,255,255,0.06);
           border: 1px solid rgba(255,255,255,0.12);
-          color: #fff; font-weight: 500;
+          color: #fff;
         }
         .cta-btn--ghost:hover {
           background: rgba(255,255,255,0.1);
           border-color: rgba(255,255,255,0.2);
+          transform: translateY(-1px);
         }
         .cta-btn--teal {
           background: #00ffb4; border: 1px solid #00ffb4;
           color: #040d18; font-weight: 600;
-          box-shadow: 0 0 20px rgba(0,255,180,0.3);
+          box-shadow: 0 0 18px rgba(0,255,180,0.28);
         }
-        .cta-btn--teal:hover { background: #00e6a0; transform: translateY(-1px); }
+        .cta-btn--teal:hover {
+          background: #00e6a0;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 22px rgba(0,255,180,0.4);
+        }
+        .cta-btn--teal:active,
+        .cta-btn--ghost:active { transform: translateY(0); }
 
         /* Tablet */
         @media (max-width: 860px) {

@@ -5,12 +5,11 @@ import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
 import { team } from '@/app/data';
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
 type TeamMember = {
-  name: string;
-  role: string;
-  bio: string;
-  certs: readonly string[];
-  avatar: string | null;
+  name: string; role: string; bio: string;
+  certs: readonly string[]; avatar: string | null;
 };
 
 export default function Team() {
@@ -22,32 +21,27 @@ export default function Team() {
     <section id="team" ref={ref} className="team-section">
       <div aria-hidden="true" className="team-dotgrid" />
 
-      {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.35 }}
         className="team-header"
+        initial={{ opacity: 0, y: 18 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.55, ease: EASE_OUT }}
       >
         <div className="team-badge">Team</div>
         <h2 className="team-title">Meet the Team</h2>
-        <p className="team-sub">
-          Two engineers. One mission — ship real, working software.
-        </p>
+        <p className="team-sub">Two engineers. One mission — ship real, working software.</p>
       </motion.div>
 
-      {/* Cards */}
       <div className="team-grid-wrap">
         <div className="team-grid">
           {members.map((m, i) => (
             <motion.div
               key={m.name}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.38, delay: i * 0.1 }}
               className="team-card"
+              initial={{ opacity: 0, y: 24 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.55, ease: EASE_OUT, delay: i * 0.12 }}
             >
-              {/* Avatar */}
               <div className="team-avatar">
                 {m.avatar
                   ? <Image src={m.avatar} alt={m.name} width={88} height={88}
@@ -57,15 +51,11 @@ export default function Team() {
                     </span>
                 }
               </div>
-
               <div className="team-name">{m.name}</div>
               <div className="team-role">{m.role}</div>
               <p className="team-bio">{m.bio}</p>
-
               <div className="team-certs">
-                {m.certs.map(cert => (
-                  <span key={cert} className="team-cert">{cert}</span>
-                ))}
+                {m.certs.map(cert => <span key={cert} className="team-cert">{cert}</span>)}
               </div>
             </motion.div>
           ))}
@@ -74,8 +64,7 @@ export default function Team() {
 
       <style>{`
         .team-section {
-          background: #040d18;
-          padding: 88px 40px;
+          background: #040d18; padding: 88px 40px;
           position: relative; overflow: hidden;
         }
         .team-dotgrid {
@@ -83,8 +72,6 @@ export default function Team() {
           background-image: radial-gradient(circle, rgba(0,255,180,0.055) 1px, transparent 1px);
           background-size: 36px 36px;
         }
-
-        /* Header */
         .team-header {
           text-align: center; margin-bottom: 52px;
           position: relative; z-index: 1;
@@ -100,45 +87,39 @@ export default function Team() {
         .team-title { color: #fff; margin-bottom: 10px; }
         .team-sub {
           font-family: var(--font-body); color: rgba(255,255,255,0.45);
-          font-size: 16px; max-width: 380px;
-          margin: 0 auto; line-height: 1.65;
+          font-size: 16px; max-width: 380px; margin: 0 auto; line-height: 1.65;
         }
 
-        /* Grid */
-        .team-grid-wrap {
-          position: relative; z-index: 1;
-          max-width: 820px; margin: 0 auto;
-        }
-        .team-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 24px;
-        }
+        .team-grid-wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+        .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
-        /* Card */
         .team-card {
           background: rgba(255,255,255,0.04);
           border: 1px solid rgba(255,255,255,0.08);
-          border-radius: 18px;
-          padding: 32px 24px;
-          display: flex; flex-direction: column; align-items: center;
-          text-align: center;
-          transition: border-color 220ms, box-shadow 220ms, transform 220ms;
+          border-radius: 18px; padding: 32px 24px;
+          display: flex; flex-direction: column; align-items: center; text-align: center;
+          transition: border-color 240ms ease, box-shadow 240ms ease,
+                      transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+          will-change: transform;
         }
         .team-card:hover {
           border-color: rgba(0,255,180,0.22);
-          box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,255,180,0.12);
-          transform: translateY(-3px);
+          box-shadow: 0 10px 36px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,255,180,0.12);
+          transform: translateY(-4px);
         }
+        .team-card:active { transform: translateY(-1px); }
 
-        /* Avatar */
         .team-avatar {
           width: 88px; height: 88px; border-radius: 50%;
           background: rgba(0,255,180,0.08);
           border: 2px solid rgba(0,255,180,0.28);
           overflow: hidden; margin-bottom: 18px; flex-shrink: 0;
           display: flex; align-items: center; justify-content: center;
-          box-shadow: 0 0 20px rgba(0,255,180,0.18);
+          box-shadow: 0 0 22px rgba(0,255,180,0.18);
+          transition: box-shadow 240ms ease;
+        }
+        .team-card:hover .team-avatar {
+          box-shadow: 0 0 32px rgba(0,255,180,0.3);
         }
         .team-initials {
           font-family: var(--font-display); font-size: 24px;
@@ -154,27 +135,26 @@ export default function Team() {
         }
         .team-bio {
           font-family: var(--font-body); font-size: 13.5px;
-          color: rgba(255,255,255,0.5);
-          line-height: 1.65; margin-bottom: 18px;
+          color: rgba(255,255,255,0.5); line-height: 1.65; margin-bottom: 18px;
         }
-        .team-certs {
-          display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
-        }
+        .team-certs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
         .team-cert {
           font-family: var(--font-body); font-size: 11px; font-weight: 500;
           color: rgba(255,255,255,0.65);
-          background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.1);
+          background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
           border-radius: 5px; padding: 3px 8px;
+          transition: background 150ms ease, border-color 150ms ease;
+        }
+        .team-cert:hover {
+          background: rgba(0,255,180,0.08); border-color: rgba(0,255,180,0.2);
+          color: #00ffb4;
         }
 
-        /* Tablet */
         @media (max-width: 860px) {
           .team-section   { padding: 72px 28px; }
           .team-grid-wrap { max-width: 600px; }
           .team-avatar    { width: 76px; height: 76px; }
         }
-        /* Mobile — single column */
         @media (max-width: 560px) {
           .team-section { padding: 56px 16px 64px; }
           .team-grid    { grid-template-columns: 1fr; gap: 16px; }

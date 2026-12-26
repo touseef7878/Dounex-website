@@ -60,7 +60,7 @@ export const projects = [
       'Built as a full-stack FYP for HITEC University Taxila. Combines computer vision, time-series forecasting, authenticated user workflows, admin operations, and report generation — all backed by Supabase.',
     image: '/oceanscan.png',
     tags: ['Computer Vision', 'Next.js', 'Supabase', 'ML Forecasting'],
-    github: 'https://github.com/touseef7878/FYP-HITEC',
+    github: 'https://github.com/touseef7878/oceanguard-ai',
     live: null,
   },
   {
@@ -71,7 +71,7 @@ export const projects = [
       'A modern teacher attendance management system with live dashboards, weekly trend charts, teacher registry, daily attendance marking, CSV export, and a Supabase-backed admin panel.',
     image: '/ghs-khanpur.png',
     tags: ['React', 'Vite', 'Supabase', 'Dashboard'],
-    github: null,
+    github: 'https://github.com/touseef7878/GHS-Attendance-Portal-For-Admin',
     live: 'https://ghs-khanpur.vercel.app/',
   },
   {
