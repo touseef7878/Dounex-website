@@ -309,11 +309,11 @@ export default function Contact() {
           gap: 10px; position: relative; margin-top: auto;
         }
         .cta-btn {
-          display: flex; align-items: center; justify-content: center; gap: 10px;
-          padding: 13px 18px; border-radius: 10px;
-          font-family: var(--font-body); font-size: 14px; font-weight: 500;
+          display: flex; align-items: center; justify-content: center; gap: 8px;
+          padding: 10px 16px; border-radius: 9px;
+          font-family: var(--font-body); font-size: 13px; font-weight: 500;
           text-decoration: none; transition: background 150ms, transform 150ms;
-          min-height: 48px;
+          min-height: 42px;
         }
         .cta-btn--ghost {
           background: rgba(255,255,255,0.06);
@@ -346,7 +346,7 @@ export default function Contact() {
           .cta-card-label  { font-size: 11px; }
           .contact-cta-card { padding: 24px 20px; height: auto; }
           .cta-card-btns   { flex-direction: row; }
-          .cta-btn         { flex: 1; }
+          .cta-btn         { flex: 1; font-size: 13px; padding: 10px 14px; }
         }
         @media (max-width: 380px) {
           .cta-card-btns { flex-direction: column; }

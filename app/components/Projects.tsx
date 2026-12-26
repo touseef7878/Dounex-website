@@ -163,8 +163,8 @@ export default function Projects() {
         .proj-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         .proj-link {
           display: inline-flex; align-items: center; gap: 5px;
-          padding: 8px 14px; border-radius: 7px;
-          font-family: var(--font-body); font-size: 13px;
+          padding: 7px 13px; border-radius: 7px;
+          font-family: var(--font-body); font-size: 12px;
           text-decoration: none; transition: background 150ms, transform 150ms;
           white-space: nowrap;
         }
@@ -198,7 +198,7 @@ export default function Projects() {
           .proj-img-wrap { height: 190px; }
           .proj-name     { font-size: 16px; }
           .proj-desc     { font-size: 13.5px; }
-          .proj-link     { padding: 10px 16px; font-size: 14px; }
+          .proj-link     { padding: 8px 13px; font-size: 12px; }
           .proj-link--primary { flex: 1; justify-content: center; }
         }
         @media (max-width: 360px) {

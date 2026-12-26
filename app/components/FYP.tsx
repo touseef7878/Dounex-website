@@ -239,12 +239,12 @@ export default function FYP() {
           color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 18px;
         }
         .fyp-btn {
-          display: inline-flex; align-items: center; gap: 8px;
-          padding: 11px 20px; background: #00ffb4; border-radius: 8px;
-          font-family: var(--font-body); font-size: 14px; font-weight: 600;
+          display: inline-flex; align-items: center; gap: 7px;
+          padding: 9px 18px; background: #00ffb4; border-radius: 8px;
+          font-family: var(--font-body); font-size: 13px; font-weight: 600;
           color: #040d18; text-decoration: none;
           transition: background 150ms, transform 150ms;
-          box-shadow: 0 0 16px rgba(0,255,180,0.3);
+          box-shadow: 0 0 14px rgba(0,255,180,0.28);
           width: 100%; justify-content: center;
         }
         .fyp-btn:hover { background: #00e6a0; transform: translateY(-1px); }

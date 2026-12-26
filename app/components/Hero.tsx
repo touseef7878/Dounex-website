@@ -40,7 +40,7 @@ export default function Hero() {
       <div className="hero-content" style={{
         position: 'relative', zIndex: 3, flex: 1,
         maxWidth: 1200, margin: '0 auto', width: '100%',
-        padding: '100px 40px 60px',
+        padding: '48px 40px 60px',
         display: 'flex', flexDirection: 'column', justifyContent: 'center',
       }}>
         <div className="hero-copy" style={{ maxWidth: 560 }}>
@@ -133,21 +133,21 @@ export default function Hero() {
           flex-wrap: wrap;
         }
         .cta-primary {
-          display: inline-flex; align-items: center; gap: 7px;
-          padding: 12px 26px;
+          display: inline-flex; align-items: center; gap: 6px;
+          padding: 10px 20px;
           background: #00ffb4; border: none; border-radius: 8px;
-          font-family: var(--font-body); font-size: 15px; font-weight: 600;
+          font-family: var(--font-body); font-size: 14px; font-weight: 600;
           color: #040d18; cursor: pointer;
           transition: background 150ms, transform 150ms;
-          box-shadow: 0 0 20px rgba(0,255,180,0.3);
+          box-shadow: 0 0 16px rgba(0,255,180,0.28);
           white-space: nowrap;
         }
         .cta-secondary {
-          display: inline-flex; align-items: center; gap: 7px;
-          padding: 12px 26px;
+          display: inline-flex; align-items: center; gap: 6px;
+          padding: 10px 20px;
           background: none;
           border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
-          font-family: var(--font-body); font-size: 15px; font-weight: 400;
+          font-family: var(--font-body); font-size: 14px; font-weight: 400;
           color: rgba(255,255,255,0.85); cursor: pointer;
           transition: border-color 150ms, background 150ms;
           white-space: nowrap;
@@ -158,15 +158,15 @@ export default function Hero() {
         /* Tablet */
         @media (max-width: 860px) {
           .img-fade-left { background: rgba(4,13,24,0.88) !important; }
-          .hero-content  { padding: 80px 24px 48px !important; }
+          .hero-content  { padding: 36px 24px 48px !important; }
           .hero-copy     { max-width: 100% !important; }
         }
         /* Mobile */
         @media (max-width: 480px) {
-          .hero-content  { padding: 72px 20px 40px !important; }
-          .hero-ctas     { flex-direction: column; }
+          .hero-content  { padding: 28px 20px 40px !important; }
+          .hero-ctas     { gap: 10px; }
           .cta-primary,
-          .cta-secondary { width: 100%; justify-content: center; padding: 14px 20px; font-size: 16px; }
+          .cta-secondary { padding: 10px 18px; font-size: 13px; }
         }
       `}</style>
     </section>

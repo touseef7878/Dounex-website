@@ -338,7 +338,7 @@ export default function Services() {
           width: fit-content;
           font-family: var(--font-body); font-size: 13px; font-weight: 600;
           color: #040d18; background: #00ffb4;
-          border-radius: 7px; padding: 9px 18px;
+          border-radius: 7px; padding: 8px 16px;
           text-decoration: none;
           transition: background 150ms, transform 150ms;
           letter-spacing: 0.01em; margin-top: 2px;
@@ -399,7 +399,7 @@ export default function Services() {
 
           .svc-title { font-size: 18px; }
           .svc-desc  { font-size: 14px; }
-          .svc-cta   { width: 100%; justify-content: center; padding: 12px 20px; font-size: 14px; }
+          .svc-cta   { width: 100%; justify-content: center; padding: 9px 16px; font-size: 13px; }
 
           /* Last item no border */
           .svc-item:last-child { border-bottom: none; padding-bottom: 0; }
