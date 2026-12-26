@@ -8,31 +8,28 @@ export default function Hero() {
   return (
     <section style={{
       paddingTop: 90,
-      minHeight: '100vh',
+      minHeight: '100svh',
       display: 'flex',
       flexDirection: 'column',
       background: '#040d18',
       position: 'relative',
       overflow: 'hidden',
     }}>
-
-      {/* Full-width background image */}
+      {/* Background image */}
       <div className="hero-img-wrap" style={{
         position: 'absolute', top: 90, left: 0, right: 0, bottom: 0, zIndex: 0,
       }}>
         <Image
           src="/home.png" alt="Duonex tech background" fill priority
-          quality={100}
-          style={{ objectFit: 'cover', objectPosition: '68% center', opacity: 1 }}
+          quality={90}
+          style={{ objectFit: 'cover', objectPosition: '68% center' }}
           sizes="100vw"
         />
-        {/* Dark-left gradient overlay */}
         <div className="img-fade-left" style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to right, #040d18 0%, #040d18 30%, rgba(4,13,24,0.72) 50%, rgba(4,13,24,0.25) 68%, rgba(4,13,24,0.05) 100%)',
           zIndex: 1,
         }} />
-        {/* Bottom fade into next section */}
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0, height: 160,
           background: 'linear-gradient(to top, #040d18, transparent)', zIndex: 2,
@@ -70,7 +67,7 @@ export default function Hero() {
             }} />
             <span style={{
               fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500,
-              color: 'rgba(255,255,255,0.85)', letterSpacing: '0',
+              color: 'rgba(255,255,255,0.85)',
             }}>
               Available for new projects
             </span>
@@ -85,10 +82,9 @@ export default function Hero() {
           >
             Building the Future<br />
             with{' '}
-            <span style={{
-              color: '#00ffb4',
-              textShadow: '0 0 24px rgba(0,255,180,0.4)',
-            }}>Smart Software</span>
+            <span style={{ color: '#00ffb4', textShadow: '0 0 24px rgba(0,255,180,0.4)' }}>
+              Smart Software
+            </span>
           </motion.h1>
 
           {/* Subheading */}
@@ -111,21 +107,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.27 }}
-            style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}
+            className="hero-ctas"
           >
             <button
               onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
               className="cta-primary"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 7,
-                padding: '11px 24px',
-                background: '#00ffb4',
-                border: 'none', borderRadius: 8,
-                fontFamily: 'var(--font-body)', fontSize: 15, fontWeight: 600,
-                color: '#040d18', cursor: 'pointer',
-                transition: 'background 150ms, transform 150ms',
-                boxShadow: '0 0 20px rgba(0,255,180,0.3)',
-              }}
             >
               Our Services <ArrowRight size={15} />
             </button>
@@ -133,15 +119,6 @@ export default function Hero() {
             <button
               onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
               className="cta-secondary"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 7,
-                padding: '11px 24px',
-                background: 'none',
-                border: '1px solid rgba(255,255,255,0.2)', borderRadius: 8,
-                fontFamily: 'var(--font-body)', fontSize: 15, fontWeight: 400,
-                color: 'rgba(255,255,255,0.85)', cursor: 'pointer',
-                transition: 'border-color 150ms, background 150ms',
-              }}
             >
               View Portfolio
             </button>
@@ -150,15 +127,46 @@ export default function Hero() {
       </div>
 
       <style>{`
-        .cta-primary:hover   { background: #00e6a0 !important; transform: translateY(-1px) !important; }
+        .hero-ctas {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        .cta-primary {
+          display: inline-flex; align-items: center; gap: 7px;
+          padding: 12px 26px;
+          background: #00ffb4; border: none; border-radius: 8px;
+          font-family: var(--font-body); font-size: 15px; font-weight: 600;
+          color: #040d18; cursor: pointer;
+          transition: background 150ms, transform 150ms;
+          box-shadow: 0 0 20px rgba(0,255,180,0.3);
+          white-space: nowrap;
+        }
+        .cta-secondary {
+          display: inline-flex; align-items: center; gap: 7px;
+          padding: 12px 26px;
+          background: none;
+          border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+          font-family: var(--font-body); font-size: 15px; font-weight: 400;
+          color: rgba(255,255,255,0.85); cursor: pointer;
+          transition: border-color 150ms, background 150ms;
+          white-space: nowrap;
+        }
+        .cta-primary:hover  { background: #00e6a0 !important; transform: translateY(-1px) !important; }
         .cta-secondary:hover { border-color: rgba(0,255,180,0.35) !important; background: rgba(0,255,180,0.05) !important; }
 
-        @media(max-width:860px){
-          .img-fade-left {
-            background: rgba(4,13,24,0.88) !important;
-          }
-          .hero-content { padding: 70px 24px 36px !important; }
-          .hero-copy    { max-width:100% !important; }
+        /* Tablet */
+        @media (max-width: 860px) {
+          .img-fade-left { background: rgba(4,13,24,0.88) !important; }
+          .hero-content  { padding: 80px 24px 48px !important; }
+          .hero-copy     { max-width: 100% !important; }
+        }
+        /* Mobile */
+        @media (max-width: 480px) {
+          .hero-content  { padding: 72px 20px 40px !important; }
+          .hero-ctas     { flex-direction: column; }
+          .cta-primary,
+          .cta-secondary { width: 100%; justify-content: center; padding: 14px 20px; font-size: 16px; }
         }
       `}</style>
     </section>

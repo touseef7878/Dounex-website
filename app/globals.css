@@ -1,15 +1,16 @@
 @import './theme.css';
 @import "tailwindcss";
 
-
-
-/* ─── Reset ──────────────────────────────────────────────────────── */
+/* ─── Reset ───────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Prevent font scaling on orientation change (iOS) */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -19,35 +20,54 @@ body {
   font-size: 16px;
   line-height: 1.6;
   overflow-x: hidden;
+  /* Use dynamic viewport height so mobile address bar doesn't clip */
+  min-height: 100dvh;
 }
 
+/* ─── Typography ──────────────────────────────────────────── */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--text-primary);
   font-weight: 700;
 }
-h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.03em; }
-h2 { font-size: clamp(24px, 3.5vw, 38px); line-height: 1.2; letter-spacing: -0.02em; }
-h3 { font-size: 18px; line-height: 1.4; letter-spacing: -0.01em; }
+h1 { font-size: clamp(28px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.03em; }
+h2 { font-size: clamp(22px, 3.5vw, 38px); line-height: 1.2; letter-spacing: -0.02em; }
+h3 { font-size: clamp(16px, 2vw, 18px); line-height: 1.4; letter-spacing: -0.01em; }
 
-section[id] { scroll-margin-top: 90px; }
+/* ─── Sections ────────────────────────────────────────────── */
+section[id] { scroll-margin-top: 80px; }
 
+/* ─── Scrollbar ───────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: #040d18; }
 ::-webkit-scrollbar-thumb { background: rgba(0,255,180,0.3); border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(0,255,180,0.5); }
 ::selection { background: rgba(0,255,180,0.2); }
 
-/* ─── Animations ─────────────────────────────────────────────────── */
+/* ─── Touch targets ───────────────────────────────────────── */
+/* Ensure buttons and links are large enough to tap on mobile */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── Animations ──────────────────────────────────────────── */
 @keyframes pulse-dot {
-  0%,100% { opacity:1; }
-  50%      { opacity:.35; }
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
 }
 @keyframes fade-up {
-  from { opacity:0; transform:translateY(16px); }
-  to   { opacity:1; transform:translateY(0); }
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes glow-pulse {
-  0%,100% { box-shadow: 0 0 14px rgba(0,255,180,0.25); }
-  50%      { box-shadow: 0 0 28px rgba(0,255,180,0.45); }
+  0%, 100% { box-shadow: 0 0 14px rgba(0,255,180,0.25); }
+  50%       { box-shadow: 0 0 28px rgba(0,255,180,0.45); }
+}
+
+/* ─── Reduce motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

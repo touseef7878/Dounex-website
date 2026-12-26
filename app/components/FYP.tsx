@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowRight, ArrowDown, MessageSquare } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 
 const steps = [
   { num: '01', title: 'Topic Selection',   desc: 'Novel, feasible, impressive to evaluators.' },
@@ -18,7 +18,6 @@ const domains = [
   'Web Development', 'Computer Vision', 'NLP', 'Data Science', 'IoT Systems',
 ];
 
-/* ── Single step card ── */
 function StepCard({ step, delay, inView }: { step: typeof steps[0]; delay: number; inView: boolean }) {
   return (
     <motion.div
@@ -26,90 +25,15 @@ function StepCard({ step, delay, inView }: { step: typeof steps[0]; delay: numbe
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.32, delay }}
       className="fyp-step-card"
-      style={{
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(0,255,180,0.14)',
-        borderRadius: 14,
-        padding: '20px 18px 18px 20px',
-        position: 'relative',
-        display: 'flex', alignItems: 'flex-start', gap: 14,
-        transition: 'box-shadow 200ms, transform 200ms, border-color 200ms',
-        flex: '1 1 0',
-        minWidth: 0,
-      }}
     >
-      {/* Number badge */}
-      <div style={{
-        position: 'absolute', top: -11, left: 14,
-        background: '#00ffb4', color: '#040d18',
-        fontFamily: 'var(--font-body)', fontSize: 10, fontWeight: 800,
-        borderRadius: 20, padding: '2px 9px', letterSpacing: '0.06em',
-        whiteSpace: 'nowrap',
-        boxShadow: '0 0 10px rgba(0,255,180,0.4)',
-      }}>
-        {step.num}
+      <div className="fyp-step-badge">{step.num}</div>
+      <div className="fyp-step-dot-wrap">
+        <div className="fyp-step-dot" />
       </div>
-
-      {/* Dot icon */}
-      <div style={{
-        width: 34, height: 34, borderRadius: '50%',
-        background: 'rgba(0,255,180,0.08)',
-        border: '1px solid rgba(0,255,180,0.2)',
-        flexShrink: 0, marginTop: 6,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-      }}>
-        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#00ffb4', opacity: 0.9 }} />
+      <div className="fyp-step-text">
+        <div className="fyp-step-title">{step.title}</div>
+        <div className="fyp-step-desc">{step.desc}</div>
       </div>
-
-      <div style={{ paddingTop: 4 }}>
-        <div style={{
-          fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 700,
-          color: '#fff', marginBottom: 4, letterSpacing: '-0.01em',
-        }}>
-          {step.title}
-        </div>
-        <div style={{
-          fontFamily: 'var(--font-body)', fontSize: 12.5,
-          color: 'rgba(255,255,255,0.5)', lineHeight: 1.55,
-        }}>
-          {step.desc}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ── Horizontal arrow between cards ── */
-function HArrow({ delay, inView }: { delay: number; inView: boolean }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={inView ? { opacity: 1 } : {}}
-      transition={{ duration: 0.2, delay }}
-      style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}
-    >
-      <div style={{ width: 28, height: 1, background: 'rgba(0,255,180,0.25)' }} />
-      <ArrowRight size={13} color="rgba(0,255,180,0.5)" strokeWidth={2} style={{ marginLeft: -3 }} />
-    </motion.div>
-  );
-}
-
-/* ── Vertical down arrow ── */
-function VArrow({ delay, inView, alignRight }: { delay: number; inView: boolean; alignRight?: boolean }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={inView ? { opacity: 1 } : {}}
-      transition={{ duration: 0.2, delay }}
-      style={{
-        display: 'flex', flexDirection: 'column', alignItems: 'center',
-        alignSelf: alignRight ? 'flex-end' : 'flex-start',
-        marginRight: alignRight ? 104 : 0,
-        marginLeft: alignRight ? 0 : 104,
-      }}
-    >
-      <div style={{ width: 1, height: 24, background: 'rgba(0,255,180,0.25)' }} />
-      <ArrowDown size={13} color="rgba(0,255,180,0.5)" strokeWidth={2} style={{ marginTop: -3 }} />
     </motion.div>
   );
 }
@@ -119,170 +43,67 @@ export default function FYP() {
   const inView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
-    <section id="fyp" ref={ref} style={{
-      background: '#040d18',
-      padding: '88px 40px',
-      position: 'relative',
-      overflow: 'hidden',
-    }}>
-      {/* Dot-grid background */}
-      <div aria-hidden="true" style={{
-        position: 'absolute', inset: 0, pointerEvents: 'none',
-        backgroundImage: 'radial-gradient(circle, rgba(0,255,180,0.055) 1px, transparent 1px)',
-        backgroundSize: '36px 36px',
-      }} />
+    <section id="fyp" ref={ref} className="fyp-section">
+      <div aria-hidden="true" className="fyp-dotgrid" />
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-
+      <div className="fyp-container">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.35 }}
-          style={{ marginBottom: 56, textAlign: 'center' }}
+          className="fyp-header"
         >
-          <div style={{
-            display: 'inline-block',
-            fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
-            color: '#00ffb4',
-            background: 'rgba(0,255,180,0.08)',
-            border: '1px solid rgba(0,255,180,0.22)',
-            borderRadius: 100, padding: '5px 16px',
-            letterSpacing: '0.16em', textTransform: 'uppercase',
-            marginBottom: 20,
-          }}>
-            For CS Students
-          </div>
-          <h2 style={{ marginBottom: 10, color: '#fff' }}>FYP Guidance & Mentorship</h2>
-          <p style={{
-            fontFamily: 'var(--font-body)', color: 'rgba(255,255,255,0.45)',
-            fontSize: 16, maxWidth: 480, margin: '0 auto', lineHeight: 1.65,
-          }}>
+          <div className="fyp-badge">For CS Students</div>
+          <h2 className="fyp-title">FYP Guidance & Mentorship</h2>
+          <p className="fyp-sub">
             From idea to defence — a structured process that ships real, impressive projects.
           </p>
         </motion.div>
 
-        {/* ── DESKTOP: snake flow diagram ── */}
-        <div className="fyp-desktop">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 0, marginBottom: 0 }}>
-            <StepCard step={steps[0]} delay={0.05} inView={inView} />
-            <HArrow delay={0.15} inView={inView} />
-            <StepCard step={steps[1]} delay={0.10} inView={inView} />
-            <HArrow delay={0.20} inView={inView} />
-            <StepCard step={steps[2]} delay={0.15} inView={inView} />
-          </div>
-
-          <VArrow delay={0.28} inView={inView} alignRight />
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 0, flexDirection: 'row-reverse', marginBottom: 0 }}>
-            <StepCard step={steps[3]} delay={0.32} inView={inView} />
-            <HArrow delay={0.38} inView={inView} />
-            <StepCard step={steps[4]} delay={0.37} inView={inView} />
-            <HArrow delay={0.43} inView={inView} />
-            <StepCard step={steps[5]} delay={0.42} inView={inView} />
-          </div>
-        </div>
-
-        {/* ── MOBILE: vertical timeline ── */}
-        <div className="fyp-mobile">
+        {/* Steps grid — 3-col on desktop, 2-col on tablet, 1-col on mobile */}
+        <div className="fyp-grid">
           {steps.map((step, i) => (
-            <div key={step.num}>
-              <StepCard step={step} delay={i * 0.07} inView={inView} />
-              {i < steps.length - 1 && (
-                <div style={{
-                  display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
-                  marginLeft: 30, marginTop: 2,
-                }}>
-                  <div style={{ width: 1, height: 20, background: 'rgba(0,255,180,0.2)' }} />
-                  <div style={{
-                    width: 0, height: 0,
-                    borderLeft: '4px solid transparent',
-                    borderRight: '4px solid transparent',
-                    borderTop: '5px solid rgba(0,255,180,0.35)',
-                    marginLeft: -3,
-                  }} />
-                </div>
-              )}
-            </div>
+            <StepCard key={step.num} step={step} delay={i * 0.08} inView={inView} />
           ))}
         </div>
 
-        {/* ── Bottom: domains + CTA ── */}
-        <div className="fyp-bottom" style={{
-          display: 'grid', gridTemplateColumns: '1fr auto',
-          gap: 48, alignItems: 'start', marginTop: 56,
-        }}>
+        {/* Bottom: domains + CTA */}
+        <div className="fyp-bottom">
+          {/* Domains */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.35, delay: 0.55 }}
+            transition={{ duration: 0.35, delay: 0.5 }}
+            className="fyp-domains"
           >
-            <div style={{
-              fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
-              color: 'rgba(255,255,255,0.35)', letterSpacing: '0.1em',
-              textTransform: 'uppercase', marginBottom: 12,
-            }}>
-              Domains we mentor in
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
+            <div className="fyp-domains-label">Domains we mentor in</div>
+            <div className="fyp-domains-list">
               {domains.map(d => (
-                <span key={d} style={{
-                  fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500,
-                  color: 'rgba(255,255,255,0.65)',
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  borderRadius: 6, padding: '5px 12px',
-                }}>{d}</span>
+                <span key={d} className="fyp-domain-tag">{d}</span>
               ))}
             </div>
           </motion.div>
 
+          {/* CTA card */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.35, delay: 0.6 }}
-            style={{
-              background: 'rgba(0,255,180,0.05)',
-              border: '1px solid rgba(0,255,180,0.18)',
-              borderRadius: 16, padding: '24px 28px', minWidth: 260,
-            }}
+            className="fyp-cta-card"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10 }}>
-              <span style={{
-                width: 7, height: 7, borderRadius: '50%',
-                background: '#00ffb4',
-                animation: 'pulse-dot 2.5s ease-in-out infinite',
-                flexShrink: 0,
-                boxShadow: '0 0 8px rgba(0,255,180,0.5)',
-              }} />
-              <span style={{ fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500, color: '#00ffb4' }}>
-                Taking new FYP clients
-              </span>
+            <div className="fyp-cta-status">
+              <span className="fyp-cta-dot" />
+              <span>Taking new FYP clients</span>
             </div>
-            <h3 style={{
-              fontFamily: 'var(--font-display)', fontSize: 17, fontWeight: 700,
-              color: '#fff', marginBottom: 7, letterSpacing: '-0.01em',
-            }}>
-              Ready to start?
-            </h3>
-            <p style={{
-              fontFamily: 'var(--font-body)', fontSize: 13.5,
-              color: 'rgba(255,255,255,0.45)',
-              lineHeight: 1.6, marginBottom: 18,
-            }}>
-              Send your university & topic ideas. We reply within 24 hours.
+            <h3 className="fyp-cta-heading">Ready to start?</h3>
+            <p className="fyp-cta-body">
+              Send your university &amp; topic ideas. We reply within 24 hours.
             </p>
             <a
               href={`https://wa.me/923476992071?text=${encodeURIComponent("Hi, I need FYP guidance. My university is ___ and I'm interested in ___.")}`}
               target="_blank" rel="noopener noreferrer"
               className="fyp-btn"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 8,
-                padding: '10px 20px', background: '#00ffb4', borderRadius: 8,
-                fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 600,
-                color: '#040d18', textDecoration: 'none', transition: 'background 150ms, transform 150ms',
-                boxShadow: '0 0 16px rgba(0,255,180,0.3)',
-              }}
             >
               <MessageSquare size={15} /> WhatsApp us
             </a>
@@ -291,24 +112,159 @@ export default function FYP() {
       </div>
 
       <style>{`
-        .fyp-btn:hover { background: #00e6a0 !important; transform: translateY(-1px) !important; }
-        .fyp-step-card:hover {
-          box-shadow: 0 6px 24px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,255,180,0.18) !important;
-          border-color: rgba(0,255,180,0.28) !important;
-          transform: translateY(-2px) !important;
+        .fyp-section {
+          background: #040d18;
+          padding: 88px 40px;
+          position: relative; overflow: hidden;
+        }
+        .fyp-dotgrid {
+          position: absolute; inset: 0; pointer-events: none;
+          background-image: radial-gradient(circle, rgba(0,255,180,0.055) 1px, transparent 1px);
+          background-size: 36px 36px;
+        }
+        .fyp-container {
+          max-width: 1100px; margin: 0 auto;
+          position: relative; z-index: 1;
         }
 
-        .fyp-desktop { display: block; }
-        .fyp-mobile  { display: none; }
+        /* Header */
+        .fyp-header { text-align: center; margin-bottom: 52px; }
+        .fyp-badge {
+          display: inline-block;
+          font-family: var(--font-body); font-size: 11px; font-weight: 700;
+          color: #00ffb4; background: rgba(0,255,180,0.08);
+          border: 1px solid rgba(0,255,180,0.22);
+          border-radius: 100px; padding: 5px 16px;
+          letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px;
+        }
+        .fyp-title { color: #fff; margin-bottom: 10px; }
+        .fyp-sub {
+          font-family: var(--font-body); color: rgba(255,255,255,0.45);
+          font-size: 16px; max-width: 480px; margin: 0 auto; line-height: 1.65;
+        }
 
-        @media(max-width:760px){
-          .fyp-desktop { display: none !important; }
-          .fyp-mobile  { display: flex !important; flex-direction: column; gap: 0; }
-          .fyp-bottom {
-            grid-template-columns: 1fr !important;
-            gap: 28px !important;
-          }
-          #fyp { padding: 60px 20px !important; }
+        /* Steps grid */
+        .fyp-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+          margin-bottom: 52px;
+        }
+        .fyp-step-card {
+          background: rgba(255,255,255,0.03);
+          border: 1px solid rgba(0,255,180,0.14);
+          border-radius: 14px;
+          padding: 22px 18px 18px 20px;
+          position: relative;
+          display: flex; align-items: flex-start; gap: 14px;
+          transition: box-shadow 200ms, transform 200ms, border-color 200ms;
+        }
+        .fyp-step-card:hover {
+          box-shadow: 0 6px 24px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,255,180,0.18);
+          border-color: rgba(0,255,180,0.28);
+          transform: translateY(-2px);
+        }
+        .fyp-step-badge {
+          position: absolute; top: -11px; left: 14px;
+          background: #00ffb4; color: #040d18;
+          font-family: var(--font-body); font-size: 10px; font-weight: 800;
+          border-radius: 20px; padding: 2px 9px; letter-spacing: 0.06em;
+          white-space: nowrap; box-shadow: 0 0 10px rgba(0,255,180,0.4);
+        }
+        .fyp-step-dot-wrap {
+          width: 32px; height: 32px; border-radius: 50%;
+          background: rgba(0,255,180,0.08);
+          border: 1px solid rgba(0,255,180,0.2);
+          flex-shrink: 0; margin-top: 4px;
+          display: flex; align-items: center; justify-content: center;
+        }
+        .fyp-step-dot {
+          width: 8px; height: 8px; border-radius: 50%;
+          background: #00ffb4; opacity: 0.9;
+        }
+        .fyp-step-text { padding-top: 2px; }
+        .fyp-step-title {
+          font-family: var(--font-display); font-size: 14px; font-weight: 700;
+          color: #fff; margin-bottom: 5px; letter-spacing: -0.01em;
+        }
+        .fyp-step-desc {
+          font-family: var(--font-body); font-size: 12.5px;
+          color: rgba(255,255,255,0.5); line-height: 1.55;
+        }
+
+        /* Bottom */
+        .fyp-bottom {
+          display: grid;
+          grid-template-columns: 1fr 300px;
+          gap: 32px; align-items: start;
+        }
+        .fyp-domains-label {
+          font-family: var(--font-body); font-size: 11px; font-weight: 700;
+          color: rgba(255,255,255,0.35); letter-spacing: 0.1em;
+          text-transform: uppercase; margin-bottom: 12px;
+        }
+        .fyp-domains-list { display: flex; flex-wrap: wrap; gap: 7px; }
+        .fyp-domain-tag {
+          font-family: var(--font-body); font-size: 13px; font-weight: 500;
+          color: rgba(255,255,255,0.65);
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(255,255,255,0.1);
+          border-radius: 6px; padding: 5px 12px;
+        }
+
+        /* CTA card */
+        .fyp-cta-card {
+          background: rgba(0,255,180,0.05);
+          border: 1px solid rgba(0,255,180,0.18);
+          border-radius: 16px; padding: 24px 24px 28px;
+        }
+        .fyp-cta-status {
+          display: flex; align-items: center; gap: 7px;
+          margin-bottom: 10px;
+          font-family: var(--font-body); font-size: 13px; font-weight: 500;
+          color: #00ffb4;
+        }
+        .fyp-cta-dot {
+          width: 7px; height: 7px; border-radius: 50%;
+          background: #00ffb4; flex-shrink: 0;
+          animation: pulse-dot 2.5s ease-in-out infinite;
+          box-shadow: 0 0 8px rgba(0,255,180,0.5);
+        }
+        .fyp-cta-heading {
+          font-family: var(--font-display); font-size: 17px; font-weight: 700;
+          color: #fff; margin-bottom: 7px; letter-spacing: -0.01em;
+        }
+        .fyp-cta-body {
+          font-family: var(--font-body); font-size: 13.5px;
+          color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 18px;
+        }
+        .fyp-btn {
+          display: inline-flex; align-items: center; gap: 8px;
+          padding: 11px 20px; background: #00ffb4; border-radius: 8px;
+          font-family: var(--font-body); font-size: 14px; font-weight: 600;
+          color: #040d18; text-decoration: none;
+          transition: background 150ms, transform 150ms;
+          box-shadow: 0 0 16px rgba(0,255,180,0.3);
+          width: 100%; justify-content: center;
+        }
+        .fyp-btn:hover { background: #00e6a0; transform: translateY(-1px); }
+
+        /* Tablet — 2-col steps */
+        @media (max-width: 900px) {
+          .fyp-section { padding: 72px 28px; }
+          .fyp-grid    { grid-template-columns: repeat(2, 1fr); }
+          .fyp-bottom  { grid-template-columns: 1fr; gap: 28px; }
+        }
+        /* Mobile — 1-col */
+        @media (max-width: 560px) {
+          .fyp-section { padding: 56px 16px 64px; }
+          .fyp-grid    { grid-template-columns: 1fr; gap: 20px; }
+          .fyp-step-card { padding: 22px 16px 16px; }
+          .fyp-sub     { font-size: 15px; }
+          .fyp-cta-card { padding: 20px 18px 24px; }
+        }
+        @media (max-width: 360px) {
+          .fyp-domain-tag { font-size: 12px; padding: 4px 10px; }
         }
       `}</style>
     </section>

@@ -46,12 +46,12 @@ export default function TabNav() {
 
   return (
     <>
-      {/* ── Floating glass navbar ── */}
+      {/* Floating navbar wrapper */}
       <div style={{
-        position: 'fixed', top: 16, left: 0, right: 0,
+        position: 'fixed', top: 12, left: 0, right: 0,
         zIndex: 200,
         display: 'flex', justifyContent: 'center',
-        padding: '0 24px',
+        padding: '0 16px',
         pointerEvents: 'none',
       }}>
         <motion.header
@@ -62,11 +62,9 @@ export default function TabNav() {
             pointerEvents: 'all',
             width: '100%',
             maxWidth: 1100,
-            height: 58,
+            height: 56,
             borderRadius: 16,
-            background: scrolled
-              ? 'rgba(4,13,24,0.92)'
-              : 'rgba(4,13,24,0.75)',
+            background: scrolled ? 'rgba(4,13,24,0.95)' : 'rgba(4,13,24,0.80)',
             backdropFilter: 'blur(20px)',
             WebkitBackdropFilter: 'blur(20px)',
             border: '1px solid rgba(0,255,180,0.14)',
@@ -75,7 +73,7 @@ export default function TabNav() {
               : '0 2px 16px rgba(0,0,0,0.3)',
             transition: 'box-shadow 250ms, background 250ms',
             display: 'flex', alignItems: 'center',
-            padding: '0 20px',
+            padding: '0 16px',
             gap: 8,
           }}
         >
@@ -83,33 +81,32 @@ export default function TabNav() {
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             style={{
-              display: 'flex', alignItems: 'center', gap: 10,
+              display: 'flex', alignItems: 'center', gap: 9,
               background: 'none', border: 'none', cursor: 'pointer',
-              padding: 0, marginRight: 24, flexShrink: 0,
+              padding: '4px 0', marginRight: 'auto', flexShrink: 0,
+              minHeight: 44,
             }}
           >
             <div style={{
-              width: 34, height: 34, borderRadius: '50%',
-              overflow: 'hidden',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              flexShrink: 0,
+              width: 32, height: 32, borderRadius: '50%',
+              overflow: 'hidden', flexShrink: 0,
               border: '1px solid rgba(0,255,180,0.2)',
             }}>
               <Image src="/logo.jpeg" alt="Duonex" width={32} height={32}
-                style={{ objectFit: 'contain', width: '100%', height: '100%' }} priority />
+                style={{ objectFit: 'cover', width: '100%', height: '100%' }} priority />
             </div>
             <span style={{
-              fontFamily: 'var(--font-display)', fontSize: 17, fontWeight: 700,
-              color: '#ffffff', letterSpacing: '-0.02em',
+              fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 700,
+              color: '#fff', letterSpacing: '-0.02em',
             }}>
               Duonex
             </span>
           </button>
 
-          {/* Nav links — centered */}
+          {/* Desktop nav links */}
           <nav className="desk-nav" style={{
             display: 'flex', alignItems: 'center', gap: 2,
-            flex: 1, justifyContent: 'center',
+            marginLeft: 'auto',
           }}>
             {navTabs.map(tab => {
               const active = activeTab === tab.id;
@@ -120,18 +117,15 @@ export default function TabNav() {
                   className="nav-link"
                   style={{
                     position: 'relative',
-                    padding: '6px 13px',
-                    background: 'none',
-                    border: 'none',
-                    borderRadius: 8,
-                    cursor: 'pointer',
+                    padding: '7px 12px',
+                    background: 'none', border: 'none',
+                    borderRadius: 8, cursor: 'pointer',
                     fontFamily: 'var(--font-body)',
-                    fontSize: 14,
-                    fontWeight: active ? 600 : 400,
+                    fontSize: 14, fontWeight: active ? 600 : 400,
                     color: active ? '#00ffb4' : 'rgba(255,255,255,0.6)',
                     transition: 'background 150ms, color 150ms',
-                    whiteSpace: 'nowrap',
-                    outline: 'none',
+                    whiteSpace: 'nowrap', outline: 'none',
+                    minHeight: 36,
                   }}
                 >
                   {tab.label}
@@ -152,16 +146,20 @@ export default function TabNav() {
             })}
           </nav>
 
-          {/* Mobile toggle */}
+          {/* Mobile hamburger */}
           <button
             className="mob-btn"
             onClick={() => setMobileOpen(v => !v)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             style={{
               display: 'none', background: 'none', border: 'none',
-              cursor: 'pointer', color: 'rgba(255,255,255,0.7)', padding: 4, marginLeft: 'auto',
+              cursor: 'pointer', color: 'rgba(255,255,255,0.8)',
+              padding: 8, marginLeft: 8,
+              borderRadius: 8, minWidth: 44, minHeight: 44,
+              alignItems: 'center', justifyContent: 'center',
             }}
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </motion.header>
       </div>
@@ -170,19 +168,19 @@ export default function TabNav() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18 }}
             style={{
-              position: 'fixed', top: 82, left: 24, right: 24, zIndex: 199,
-              background: 'rgba(4,13,24,0.95)',
-              backdropFilter: 'blur(20px)',
-              WebkitBackdropFilter: 'blur(20px)',
+              position: 'fixed', top: 76, left: 16, right: 16, zIndex: 199,
+              background: 'rgba(4,13,24,0.97)',
+              backdropFilter: 'blur(24px)',
+              WebkitBackdropFilter: 'blur(24px)',
               border: '1px solid rgba(0,255,180,0.15)',
-              borderRadius: 14,
-              boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
-              padding: '8px 0 10px',
+              borderRadius: 16,
+              boxShadow: '0 12px 48px rgba(0,0,0,0.6)',
+              padding: '8px 0 12px',
               overflow: 'hidden',
             }}
           >
@@ -191,18 +189,17 @@ export default function TabNav() {
                 key={tab.id}
                 onClick={() => go(tab.id)}
                 style={{
-                  display: 'block',
+                  display: 'flex', alignItems: 'center',
                   width: '100%',
-                  padding: '11px 20px',
+                  padding: '14px 20px',
                   background: activeTab === tab.id ? 'rgba(0,255,180,0.08)' : 'none',
-                  border: 'none',
-                  cursor: 'pointer',
+                  border: 'none', cursor: 'pointer',
                   fontFamily: 'var(--font-body)',
-                  fontSize: 14,
-                  fontWeight: activeTab === tab.id ? 600 : 400,
-                  color: activeTab === tab.id ? '#00ffb4' : 'rgba(255,255,255,0.65)',
+                  fontSize: 15, fontWeight: activeTab === tab.id ? 600 : 400,
+                  color: activeTab === tab.id ? '#00ffb4' : 'rgba(255,255,255,0.75)',
                   textAlign: 'left',
                   transition: 'background 150ms, color 150ms',
+                  minHeight: 48,
                 }}
               >
                 {tab.label}
@@ -214,7 +211,7 @@ export default function TabNav() {
 
       <style>{`
         .nav-link:hover { background: rgba(0,255,180,0.07) !important; color: #fff !important; }
-        @media (max-width: 820px) {
+        @media (max-width: 700px) {
           .desk-nav { display: none !important; }
           .mob-btn  { display: flex !important; }
         }

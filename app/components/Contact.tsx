@@ -19,296 +19,107 @@ export default function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      ref={ref}
-      style={{
-        background: '#040d18',
-        padding: '88px 40px 100px',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-    >
-      {/* Dot-grid background */}
-      <div aria-hidden="true" style={{
-        position: 'absolute', inset: 0, pointerEvents: 'none',
-        backgroundImage: 'radial-gradient(circle, rgba(0,255,180,0.055) 1px, transparent 1px)',
-        backgroundSize: '36px 36px',
-      }} />
+    <section id="contact" ref={ref} className="contact-section">
+      <div aria-hidden="true" className="contact-dotgrid" />
+      <div aria-hidden="true" className="contact-glow" />
 
-      {/* Top teal glow */}
-      <div aria-hidden="true" style={{
-        position: 'absolute', top: -120, left: '50%', transform: 'translateX(-50%)',
-        width: 600, height: 300, borderRadius: '50%',
-        background: 'radial-gradient(ellipse, rgba(0,255,180,0.07) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-
-      <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-
-        {/* ── Top: eyebrow + headline + sub ── */}
+      <div className="contact-container">
+        {/* Headline */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.4 }}
-          style={{ marginBottom: 56 }}
+          className="contact-heading-wrap"
         >
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 10,
-            marginBottom: 20,
-            background: 'rgba(0,255,180,0.08)',
-            border: '1px solid rgba(0,255,180,0.2)',
-            borderRadius: 100, padding: '5px 16px',
-          }}>
-            <span style={{
-              width: 6, height: 6, borderRadius: '50%',
-              background: '#00ffb4', flexShrink: 0,
-              animation: 'pulse-dot 2.5s ease-in-out infinite',
-              boxShadow: '0 0 8px rgba(0,255,180,0.6)',
-            }} />
-            <span style={{
-              fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
-              color: '#00ffb4', letterSpacing: '0.12em', textTransform: 'uppercase',
-            }}>
-              Get in touch
-            </span>
+          <div className="contact-eyebrow">
+            <span className="contact-eyebrow-dot" />
+            <span>Get in touch</span>
           </div>
 
-          <h2 style={{
-            color: '#fff', lineHeight: 1.1,
-            letterSpacing: '-0.03em', marginBottom: 16,
-            fontSize: 'clamp(36px, 5vw, 58px)', fontWeight: 800,
-          }}>
+          <h2 className="contact-heading">
             Let&apos;s build<br />
-            <em style={{ color: '#00ffb4', fontStyle: 'italic', textShadow: '0 0 24px rgba(0,255,180,0.35)' }}>
-              something real.
-            </em>
+            <em className="contact-heading-em">something real.</em>
           </h2>
 
-          <p style={{
-            fontFamily: 'var(--font-body)', fontSize: 15,
-            color: 'rgba(255,255,255,0.45)', lineHeight: 1.7,
-            maxWidth: 420,
-          }}>
+          <p className="contact-sub">
             Got a project, FYP, or idea? We&apos;re open to freelance, contracts,
             and collaborations — if it&apos;s interesting, we want to hear about it.
           </p>
         </motion.div>
 
-        {/* ── Main grid ── */}
-        <div className="contact-grid" style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 20,
-          alignItems: 'start',
-        }}>
-
-          {/* LEFT: email card + info chips */}
+        {/* Grid */}
+        <div className="contact-grid">
+          {/* LEFT */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.38, delay: 0.1 }}
-            style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
+            className="contact-left"
           >
-            {/* Email card */}
-            <button
-              onClick={copyEmail}
-              className="email-card"
-              style={{
-                display: 'flex', flexDirection: 'column',
-                alignItems: 'flex-start',
-                padding: '24px 22px',
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.09)',
-                borderRadius: 14,
-                cursor: 'pointer',
-                textAlign: 'left',
-                transition: 'background 150ms, border-color 150ms',
-                width: '100%',
-              }}
-            >
-              <div style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                width: '100%', marginBottom: 12,
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            {/* Email copy card */}
+            <button onClick={copyEmail} className="email-card">
+              <div className="email-card-top">
+                <div className="email-card-label">
                   <Mail size={13} color="rgba(255,255,255,0.35)" />
-                  <span style={{
-                    fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 600,
-                    color: 'rgba(255,255,255,0.35)', letterSpacing: '0.08em', textTransform: 'uppercase',
-                  }}>Email me</span>
+                  <span>Email me</span>
                 </div>
-                <div style={{
-                  width: 30, height: 30, borderRadius: 8,
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
-                  {copied
-                    ? <Check size={13} color="#00ffb4" />
-                    : <Copy size={13} color="rgba(255,255,255,0.35)" />
-                  }
+                <div className="email-card-icon">
+                  {copied ? <Check size={13} color="#00ffb4" /> : <Copy size={13} color="rgba(255,255,255,0.35)" />}
                 </div>
               </div>
-              <div style={{
-                fontFamily: 'var(--font-body)', fontSize: 15, fontWeight: 600,
-                color: '#fff', marginBottom: 6, wordBreak: 'break-all',
-              }}>
-                {EMAIL}
-              </div>
-              <div style={{
-                fontFamily: 'var(--font-body)', fontSize: 12,
-                color: 'rgba(255,255,255,0.28)',
-              }}>
-                {copied ? '✓ Copied to clipboard' : 'Click anywhere on this card to copy'}
+              <div className="email-card-address">{EMAIL}</div>
+              <div className="email-card-hint">
+                {copied ? '✓ Copied to clipboard' : 'Tap to copy'}
               </div>
             </button>
 
             {/* Info chips */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div className="contact-chips">
               {[
                 { icon: MapPin, label: 'Based in',       value: 'Pakistan · Remote-friendly' },
                 { icon: Clock,  label: 'Replies within', value: '24 hours, most days'        },
               ].map(({ icon: Icon, label, value }) => (
-                <div key={label} style={{
-                  display: 'flex', alignItems: 'center', gap: 12,
-                  padding: '14px 16px',
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.07)',
-                  borderRadius: 10,
-                }}>
+                <div key={label} className="contact-chip">
                   <Icon size={14} color="rgba(255,255,255,0.3)" />
                   <div>
-                    <div style={{
-                      fontFamily: 'var(--font-body)', fontSize: 10, fontWeight: 600,
-                      color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase',
-                      letterSpacing: '0.08em', marginBottom: 2,
-                    }}>{label}</div>
-                    <div style={{
-                      fontFamily: 'var(--font-body)', fontSize: 14,
-                      color: 'rgba(255,255,255,0.8)', fontWeight: 500,
-                    }}>{value}</div>
+                    <div className="chip-label">{label}</div>
+                    <div className="chip-value">{value}</div>
                   </div>
                 </div>
               ))}
             </div>
 
             {/* Available pill */}
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8,
-              padding: '8px 14px',
-              background: 'rgba(0,255,180,0.07)',
-              border: '1px solid rgba(0,255,180,0.2)',
-              borderRadius: 100, width: 'fit-content',
-            }}>
-              <span style={{
-                width: 7, height: 7, borderRadius: '50%',
-                background: '#00ffb4',
-                animation: 'pulse-dot 2.5s ease-in-out infinite',
-                flexShrink: 0,
-                boxShadow: '0 0 8px rgba(0,255,180,0.5)',
-              }} />
-              <span style={{
-                fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500,
-                color: 'rgba(255,255,255,0.80)',
-              }}>
-                Currently taking on new projects
-              </span>
+            <div className="contact-pill">
+              <span className="contact-pill-dot" />
+              <span>Currently taking on new projects</span>
             </div>
           </motion.div>
 
-          {/* RIGHT: teal CTA card */}
+          {/* RIGHT — CTA card */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.38, delay: 0.18 }}
           >
-            <div style={{
-              background: 'rgba(0,255,180,0.07)',
-              border: '1px solid rgba(0,255,180,0.2)',
-              borderRadius: 16,
-              padding: '32px 28px',
-              position: 'relative',
-              overflow: 'hidden',
-              height: '100%',
-              display: 'flex', flexDirection: 'column',
-            }}>
-              {/* Decorative glow circles */}
-              <div aria-hidden="true" style={{
-                position: 'absolute', top: -60, right: -60,
-                width: 200, height: 200, borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(0,255,180,0.12) 0%, transparent 70%)',
-                pointerEvents: 'none',
-              }} />
-              <div aria-hidden="true" style={{
-                position: 'absolute', bottom: -50, left: -50,
-                width: 150, height: 150, borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(0,255,180,0.08) 0%, transparent 70%)',
-                pointerEvents: 'none',
-              }} />
+            <div className="contact-cta-card">
+              <div aria-hidden="true" className="cta-glow-top" />
+              <div aria-hidden="true" className="cta-glow-bottom" />
 
-              {/* Label */}
-              <div style={{
-                fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700,
-                color: '#00ffb4', letterSpacing: '0.12em',
-                textTransform: 'uppercase', marginBottom: 16, position: 'relative',
-              }}>
-                Start a conversation
+              <div className="cta-card-label">Start a conversation</div>
+              <div className="cta-card-heading">
+                Send a<br />message <ArrowUpRight size={26} className="cta-heading-icon" />
               </div>
-
-              {/* Headline */}
-              <div style={{
-                fontFamily: 'var(--font-display)', fontSize: 'clamp(28px,3vw,38px)',
-                fontWeight: 800, color: '#fff', lineHeight: 1.15,
-                marginBottom: 12, letterSpacing: '-0.02em', position: 'relative',
-              }}>
-                Send a<br />message <ArrowUpRight size={28} style={{ display: 'inline', verticalAlign: 'middle', color: '#00ffb4' }} />
-              </div>
-
-              <p style={{
-                fontFamily: 'var(--font-body)', fontSize: 14,
-                color: 'rgba(255,255,255,0.5)', lineHeight: 1.65,
-                marginBottom: 28, position: 'relative', maxWidth: 300,
-              }}>
+              <p className="cta-card-body">
                 For FYP requests, WhatsApp is faster.
                 For dev projects, email works great too.
               </p>
 
-              {/* Buttons */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, position: 'relative', marginTop: 'auto' }}>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="cta-action-btn"
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 10,
-                    padding: '13px 18px',
-                    background: 'rgba(255,255,255,0.06)',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    borderRadius: 10,
-                    fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 500,
-                    color: '#fff', textDecoration: 'none',
-                    transition: 'background 150ms, border-color 150ms',
-                  }}
-                >
+              <div className="cta-card-btns">
+                <a href={`mailto:${EMAIL}`} className="cta-btn cta-btn--ghost">
                   <Mail size={16} /> Email
                 </a>
-
-                <a
-                  href={WA}
-                  target="_blank" rel="noopener noreferrer"
-                  className="cta-action-btn cta-wa-btn"
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 10,
-                    padding: '13px 18px',
-                    background: '#00ffb4',
-                    border: '1px solid #00ffb4',
-                    borderRadius: 10,
-                    fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 600,
-                    color: '#040d18', textDecoration: 'none',
-                    transition: 'background 150ms, transform 150ms',
-                    boxShadow: '0 0 20px rgba(0,255,180,0.3)',
-                  }}
-                >
+                <a href={WA} target="_blank" rel="noopener noreferrer" className="cta-btn cta-btn--teal">
                   <MessageSquare size={16} /> WhatsApp
                 </a>
               </div>
@@ -318,23 +129,229 @@ export default function Contact() {
       </div>
 
       <style>{`
+        .contact-section {
+          background: #040d18;
+          padding: 88px 40px 100px;
+          position: relative; overflow: hidden;
+        }
+        .contact-dotgrid {
+          position: absolute; inset: 0; pointer-events: none;
+          background-image: radial-gradient(circle, rgba(0,255,180,0.055) 1px, transparent 1px);
+          background-size: 36px 36px;
+        }
+        .contact-glow {
+          position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+          width: 600px; height: 300px; border-radius: 50%;
+          background: radial-gradient(ellipse, rgba(0,255,180,0.07) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .contact-container {
+          max-width: 1100px; margin: 0 auto;
+          position: relative; z-index: 1;
+        }
+
+        /* Headline */
+        .contact-heading-wrap { margin-bottom: 52px; }
+        .contact-eyebrow {
+          display: inline-flex; align-items: center; gap: 8px;
+          margin-bottom: 20px;
+          background: rgba(0,255,180,0.08);
+          border: 1px solid rgba(0,255,180,0.2);
+          border-radius: 100px; padding: 5px 16px;
+        }
+        .contact-eyebrow-dot {
+          width: 6px; height: 6px; border-radius: 50%;
+          background: #00ffb4; flex-shrink: 0;
+          animation: pulse-dot 2.5s ease-in-out infinite;
+          box-shadow: 0 0 8px rgba(0,255,180,0.6);
+        }
+        .contact-eyebrow span:last-child {
+          font-family: var(--font-body); font-size: 11px; font-weight: 700;
+          color: #00ffb4; letter-spacing: 0.12em; text-transform: uppercase;
+        }
+        .contact-heading {
+          color: #fff; line-height: 1.1; letter-spacing: -0.03em;
+          margin-bottom: 16px;
+          font-size: clamp(34px, 5vw, 58px); font-weight: 800;
+        }
+        .contact-heading-em {
+          color: #00ffb4; font-style: italic;
+          text-shadow: 0 0 24px rgba(0,255,180,0.35);
+        }
+        .contact-sub {
+          font-family: var(--font-body); font-size: 15px;
+          color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 420px;
+        }
+
+        /* Grid */
+        .contact-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px; align-items: start;
+        }
+        .contact-left { display: flex; flex-direction: column; gap: 14px; }
+
+        /* Email card */
+        .email-card {
+          display: flex; flex-direction: column; align-items: flex-start;
+          padding: 22px 20px;
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(255,255,255,0.09);
+          border-radius: 14px; cursor: pointer; text-align: left;
+          transition: background 150ms, border-color 150ms;
+          width: 100%;
+        }
         .email-card:hover {
-          background: rgba(255,255,255,0.07) !important;
-          border-color: rgba(0,255,180,0.2) !important;
+          background: rgba(255,255,255,0.07);
+          border-color: rgba(0,255,180,0.2);
         }
-        .cta-action-btn:hover {
-          background: rgba(255,255,255,0.1) !important;
-          border-color: rgba(255,255,255,0.2) !important;
+        .email-card-top {
+          display: flex; align-items: center; justify-content: space-between;
+          width: 100%; margin-bottom: 10px;
         }
-        .cta-wa-btn:hover {
-          background: #00e6a0 !important;
-          transform: translateY(-1px) !important;
+        .email-card-label {
+          display: flex; align-items: center; gap: 6px;
+          font-family: var(--font-body); font-size: 11px; font-weight: 600;
+          color: rgba(255,255,255,0.35); letter-spacing: 0.08em; text-transform: uppercase;
         }
-        @media(max-width:700px){
-          .contact-grid {
-            grid-template-columns: 1fr !important;
-          }
-          #contact { padding: 64px 20px 80px !important; }
+        .email-card-icon {
+          width: 28px; height: 28px; border-radius: 7px;
+          background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+          display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .email-card-address {
+          font-family: var(--font-body); font-size: 14px; font-weight: 600;
+          color: #fff; margin-bottom: 5px; word-break: break-all;
+        }
+        .email-card-hint {
+          font-family: var(--font-body); font-size: 12px;
+          color: rgba(255,255,255,0.28);
+        }
+
+        /* Info chips */
+        .contact-chips { display: flex; flex-direction: column; gap: 8px; }
+        .contact-chip {
+          display: flex; align-items: center; gap: 12px;
+          padding: 13px 16px;
+          background: rgba(255,255,255,0.03);
+          border: 1px solid rgba(255,255,255,0.07);
+          border-radius: 10px;
+        }
+        .chip-label {
+          font-family: var(--font-body); font-size: 10px; font-weight: 600;
+          color: rgba(255,255,255,0.3); text-transform: uppercase;
+          letter-spacing: 0.08em; margin-bottom: 2px;
+        }
+        .chip-value {
+          font-family: var(--font-body); font-size: 14px;
+          color: rgba(255,255,255,0.8); font-weight: 500;
+        }
+
+        /* Available pill */
+        .contact-pill {
+          display: inline-flex; align-items: center; gap: 8px;
+          padding: 8px 14px;
+          background: rgba(0,255,180,0.07);
+          border: 1px solid rgba(0,255,180,0.2);
+          border-radius: 100px; width: fit-content;
+          font-family: var(--font-body); font-size: 13px; font-weight: 500;
+          color: rgba(255,255,255,0.80);
+        }
+        .contact-pill-dot {
+          width: 7px; height: 7px; border-radius: 50%;
+          background: #00ffb4; flex-shrink: 0;
+          animation: pulse-dot 2.5s ease-in-out infinite;
+          box-shadow: 0 0 8px rgba(0,255,180,0.5);
+        }
+
+        /* CTA card */
+        .contact-cta-card {
+          background: rgba(0,255,180,0.07);
+          border: 1px solid rgba(0,255,180,0.2);
+          border-radius: 16px; padding: 32px 28px;
+          position: relative; overflow: hidden;
+          display: flex; flex-direction: column; height: 100%;
+        }
+        .cta-glow-top {
+          position: absolute; top: -60px; right: -60px;
+          width: 200px; height: 200px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(0,255,180,0.12) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .cta-glow-bottom {
+          position: absolute; bottom: -50px; left: -50px;
+          width: 150px; height: 150px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(0,255,180,0.08) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .cta-card-label {
+          font-family: var(--font-body); font-size: 11px; font-weight: 700;
+          color: #00ffb4; letter-spacing: 0.12em;
+          text-transform: uppercase; margin-bottom: 14px;
+          position: relative;
+        }
+        .cta-card-heading {
+          font-family: var(--font-display);
+          font-size: clamp(26px, 3vw, 38px);
+          font-weight: 800; color: #fff; line-height: 1.15;
+          margin-bottom: 12px; letter-spacing: -0.02em; position: relative;
+        }
+        .cta-heading-icon {
+          display: inline; vertical-align: middle; color: #00ffb4;
+        }
+        .cta-card-body {
+          font-family: var(--font-body); font-size: 14px;
+          color: rgba(255,255,255,0.5); line-height: 1.65;
+          margin-bottom: 24px; position: relative;
+        }
+        .cta-card-btns {
+          display: flex; flex-direction: column;
+          gap: 10px; position: relative; margin-top: auto;
+        }
+        .cta-btn {
+          display: flex; align-items: center; justify-content: center; gap: 10px;
+          padding: 13px 18px; border-radius: 10px;
+          font-family: var(--font-body); font-size: 14px; font-weight: 500;
+          text-decoration: none; transition: background 150ms, transform 150ms;
+          min-height: 48px;
+        }
+        .cta-btn--ghost {
+          background: rgba(255,255,255,0.06);
+          border: 1px solid rgba(255,255,255,0.12);
+          color: #fff; font-weight: 500;
+        }
+        .cta-btn--ghost:hover {
+          background: rgba(255,255,255,0.1);
+          border-color: rgba(255,255,255,0.2);
+        }
+        .cta-btn--teal {
+          background: #00ffb4; border: 1px solid #00ffb4;
+          color: #040d18; font-weight: 600;
+          box-shadow: 0 0 20px rgba(0,255,180,0.3);
+        }
+        .cta-btn--teal:hover { background: #00e6a0; transform: translateY(-1px); }
+
+        /* Tablet */
+        @media (max-width: 860px) {
+          .contact-section { padding: 72px 28px 80px; }
+          .contact-heading { font-size: clamp(30px, 5vw, 48px); }
+        }
+        /* Mobile */
+        @media (max-width: 640px) {
+          .contact-section { padding: 56px 16px 72px; }
+          .contact-grid    { grid-template-columns: 1fr; }
+          .contact-heading { font-size: clamp(28px, 8vw, 40px); }
+          .contact-sub     { font-size: 14px; }
+          .email-card-address { font-size: 13px; }
+          .cta-card-label  { font-size: 11px; }
+          .contact-cta-card { padding: 24px 20px; height: auto; }
+          .cta-card-btns   { flex-direction: row; }
+          .cta-btn         { flex: 1; }
+        }
+        @media (max-width: 380px) {
+          .cta-card-btns { flex-direction: column; }
+          .cta-btn       { width: 100%; }
+          .contact-pill  { font-size: 12px; }
         }
       `}</style>
     </section>
