@@ -10,6 +10,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 type TeamMember = {
   name: string; role: string; bio: string;
   certs: readonly string[]; avatar: string | null;
+  portfolio?: string;
 };
 
 export default function Team() {
@@ -57,6 +58,16 @@ export default function Team() {
               <div className="team-certs">
                 {m.certs.map(cert => <span key={cert} className="team-cert">{cert}</span>)}
               </div>
+              {m.portfolio && (
+                <a
+                  href={m.portfolio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="team-portfolio-link"
+                >
+                  Portfolio →
+                </a>
+              )}
             </motion.div>
           ))}
         </div>
@@ -148,6 +159,21 @@ export default function Team() {
         .team-cert:hover {
           background: rgba(0,255,180,0.08); border-color: rgba(0,255,180,0.2);
           color: #00ffb4;
+        }
+
+        .team-portfolio-link {
+          display: inline-block; margin-top: 16px;
+          font-family: var(--font-body); font-size: 12px; font-weight: 600;
+          color: #00ffb4; letter-spacing: 0.06em;
+          text-decoration: none;
+          border: 1px solid rgba(0,255,180,0.28);
+          border-radius: 100px; padding: 5px 16px;
+          background: rgba(0,255,180,0.06);
+          transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+        }
+        .team-portfolio-link:hover {
+          background: rgba(0,255,180,0.14); border-color: rgba(0,255,180,0.5);
+          color: #fff;
         }
 
         @media (max-width: 860px) {

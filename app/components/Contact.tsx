@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Mail, MessageSquare, MapPin, Clock, ArrowUpRight, Copy, Check } from 'lucide-react';
 
-const EMAIL = 'touseefurrehman5554@gmail.com';
+const EMAIL = 'duonex11@gmail.com';
 const WA    = 'https://wa.me/923476992071';
 
 export default function Contact() {

@@ -106,13 +106,15 @@ export const team = [
     bio: 'Builds end-to-end ML pipelines and production web systems. Specialises in turning research into deployed, working software.',
     certs: ['PyTorch', 'Next.js', 'Supabase'],
     avatar: '/Passport-Style Portrait on White Background.png',
+    portfolio: 'https://touseef.eu.cc',
   },
   {
     name: 'Abdur Rehman',
-    role: 'Full-Stack & Systems Engineer',
-    bio: 'Specialises in building modern web applications, clean architecture, and robust system solutions.',
+    role: 'AI & System Engineer',
+    bio: 'Builds AI-powered applications and modern web solutions, combining machine learning, data-driven development, and scalable system design.',
     certs: ['Next.js', 'React', 'Node.js'],
     avatar: '/abdurrehman.png',
+    portfolio: 'https://abdurrehman-portfolio-b73f2b.netlify.app/',
   },
 ] as const;
 

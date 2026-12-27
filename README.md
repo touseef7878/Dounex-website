@@ -152,5 +152,5 @@ This produces an **`out/`** directory (configured in `next.config.ts` via `outpu
 
 ## Contact
 
-- **Email:** touseefurrehman5554@gmail.com
+- **Email:** duonex11@gmail.com
 - **WhatsApp:** +92 347 6992071
